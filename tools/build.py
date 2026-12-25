@@ -2,28 +2,40 @@
 templates/ と data/ から HTML を書き出し、使っている文字だけのWebフォントを作る。"""
 import hashlib, json, re, sys
 from concurrent.futures import ProcessPoolExecutor
+from html.parser import HTMLParser
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 R=Path(__file__).resolve().parent.parent
 CATS={'bouquet':'花束','vase':'花瓶つき','dry':'ドライフラワー'}
 FORS={'birthday':'誕生日','anniversary':'結婚記念日','thanks':'お礼','farewell':'送別','opening':'開店・開業祝い','visit':'お見舞い','condolence':'お供え','home':'自宅用'}
 MONTHS=[ # 月の花（3月と12月は写真に合わせる）
-(1,'ラナンキュラス','薄い花びらが何十枚も重なる花。つぼみから大きく開きます。'),
-(2,'チューリップ','品種がいちばんそろう月。飾ってからも茎が伸びます。'),
-(3,'ミモザ','3月8日の前後は朝のうちに売り切れます。取り置きできます。'),
+(1,'ラナンキュラス','薄い花びらが何十枚も重なり、つぼみから手のひらほどの大きさに開きます。'),
+(2,'チューリップ','いろいろな品種がそろう月です。花瓶に挿してからも茎が伸びます。'),
+(3,'ミモザ','3月8日の前後は、朝のうちに売り切れることがあります。取り置きもできます。'),
 (4,'ライラック','枝のまま束ねます。出回るのは3週間ほどです。'),
-(5,'シャクヤク','固いつぼみで入荷します。開くまで3日待ってください。'),
-(6,'アジサイ','水が下がったら、花ごと水に浸けると戻ります。'),
-(7,'ヒマワリ','暑さに強い花。水は少なめのほうが長くもちます。'),
-(8,'ジニア','お盆の花にも使います。日本名は百日草です。'),
-(9,'ダリア','直径20cmを超える大輪も、1本から買えます。'),
-(10,'コスモス','風で折れやすいので、店頭でお渡ししています。'),
-(11,'菊','洋花と合わせやすい、丸い咲き方の菊を選んでいます。'),
-(12,'アネモネ','昼に開いて、夜に閉じます。白と紫が人気です。')]
+(5,'シャクヤク','固いつぼみの状態で入荷します。花が開くまで3日ほどお待ちください。'),
+(6,'アジサイ','花がしおれてきたら、花の部分ごと水に浸けると元気を取り戻します。'),
+(7,'ヒマワリ','暑さに強い花です。花瓶の水は少なめのほうが長もちします。'),
+(8,'ジニア','日本名は百日草。お盆の花にも使います。'),
+(9,'ダリア','直径20cmを超える大輪の花も、1本からお求めいただけます。'),
+(10,'コスモス','風で折れやすいため、店頭でのお渡しに限っています。'),
+(11,'菊','洋花とも合わせやすい、丸く咲く菊を選んでいます。'),
+(12,'アネモネ','昼に開き、夜になると閉じる花です。白と紫が人気です。')]
 def subset(a):
     from fontTools import subset as S
     src,out,chars=a; o=S.Options(); o.flavor='woff2'; o.layout_features=['kern','palt','vert','vrt2','liga','tnum']
     f=S.load_font(str(src),o); s=S.Subsetter(o); s.populate(text=chars); s.subset(f); S.save_font(f,str(out),o)
+class DisplayText(HTMLParser):
+    VOID={'br','img','input','source','link','meta','hr','path','circle','rect'}
+    def __init__(s): super().__init__(); s.st=[]; s.t=[]
+    def handle_starttag(s,t,a):
+        if t not in s.VOID: s.st.append((t,bool(s.st and s.st[-1][1]) or t in('h1','h2','h3') or 'd' in (dict(a).get('class') or '').split()))
+    def handle_startendtag(s,t,a): pass
+    def handle_endtag(s,t):
+        while s.st and s.st.pop()[0]!=t: pass
+    def handle_data(s,x):
+        if s.st and s.st[-1][1]: s.t.append(x)
+def display_text(h): p=DisplayText(); p.feed(h); return ''.join(p.t)
 def main():
     prods=json.loads((R/'data/products.json').read_text('utf-8'))
     for p in prods:
@@ -46,8 +58,8 @@ def main():
     ascii_=''.join(map(chr,range(32,127)))
     body=''.join(sorted(set(''.join(out.values())+js+ascii_+'０１２３４５６７８９ー〜（）「」、。・％')-set('\n\r\t')))
     # 見出し書体は、見出しで使う文字だけ（data-d が付いた要素・h1〜h3・商品名）
-    disp=''.join(re.findall(r'<(?:h[1-3]|[a-z]+ [^>]*class="[^"]*\bd\b[^"]*")[^>]*>(.*?)</(?:h[1-3]|p|span|a|button|dt|select|b|div)>',''.join(out.values()),re.S))
-    disp=''.join(sorted(set(re.sub(r'<[^>]+>','',disp)+js+ascii_)-set('\n\r\t')))
+    disp=''.join(map(display_text,out.values()))
+    disp=''.join(sorted(set(disp+js+ascii_)-set('\n\r\t')))
     jobs=[]
     for name,src,ch in(('display','ZenAntique-Regular',disp),('body','ZenKakuGothicNew-Medium',body),('bold','ZenKakuGothicNew-Bold',body)):
         h=hashlib.md5(ch.encode()).hexdigest()[:8]; o=R/f'assets/fonts/{name}-{h}.woff2'

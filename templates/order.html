@@ -7,18 +7,18 @@
 {% block main %}
 <div class="ord-head">
   <h1 class="d">注文フォーム</h1>
-  <p class="demo"><b>これは制作実績のデモです。</b>最後まで操作できますが、注文は送信されず、料金もかかりません。入力した内容はどこにも保存しません。</p>
+  <p class="demo"><b>これは制作実績のデモです。</b>最後まで操作できますが、注文は送信されず、料金もかかりません。入力した内容はどこにも保存されません。</p>
 </div>
 <noscript><p class="demo">注文フォームの操作には JavaScript が必要です。お電話（03-0000-0000）でも承ります。</p></noscript>
 <div class="ord">
 <form class="ord__form" novalidate data-order>
-  <ol class="steps" aria-label="注文の手順"><li data-s="1">花</li><li data-s="2">受け取り</li><li data-s="3">お客様</li><li data-s="4">確認</li></ol>
+  <ol class="steps" aria-label="注文の手順"><li data-s="1">花を選ぶ</li><li data-s="2">受け取り</li><li data-s="3">お客様</li><li data-s="4">確認</li></ol>
   <div class="sum-err" role="alert" tabindex="-1" data-sum hidden></div>
 
   <section class="step" data-step="1" aria-labelledby="s1">
     <h2 class="d" id="s1" tabindex="-1">どんな花にしますか</h2>
     <fieldset class="q opts opts--2"><legend>注文のしかた</legend>
-      {{ radio('mode','custom','オーダーメイド','用途と予算から作ります',True) }}{{ radio('mode','item','商品から選ぶ','一覧の' ~ products | length ~ '点から') }}
+      {{ radio('mode','custom','オーダーメイド','用途や予算に合わせて作ります',True) }}{{ radio('mode','item','商品から選ぶ','一覧の' ~ products | length ~ '点から') }}
     </fieldset>
     <div data-if="mode=item">
       <div class="q"><label for="goods">商品</label>
@@ -29,55 +29,55 @@
     <div data-if="mode=custom">
       <fieldset class="q opts opts--4" id="for" aria-describedby="e-for"><legend>用途</legend>{% for k, l in fors.items() %}{{ radio('for',k,l) }}{% endfor %}{{ err('for') }}</fieldset>
       <fieldset class="q opts opts--3" id="budget" aria-describedby="e-budget"><legend>予算（税込）</legend>
-        {{ radio('budget','3300','3,300円','片手で持てる大きさ') }}{{ radio('budget','5500','5,500円','贈り物にいちばん多い') }}{{ radio('budget','8800','8,800円','両手で受け取る大きさ') }}{{ radio('budget','11000','11,000円','記念日・お供えに') }}{{ radio('budget','16500','16,500円','開店祝いに') }}{{ radio('budget','other','金額を決める','2,200円から') }}
+        {{ radio('budget','3300','3,300円','片手で持てる大きさ') }}{{ radio('budget','5500','5,500円','贈り物にいちばん選ばれています') }}{{ radio('budget','8800','8,800円','両手で受け取る大きさ') }}{{ radio('budget','11000','11,000円','記念日・お供えに') }}{{ radio('budget','16500','16,500円','開店祝いに') }}{{ radio('budget','other','金額を入力する','2,200円から') }}
         <div class="q q--in" data-if="budget=other"><label for="budgetOther">ご予算</label><span class="unit"><input id="budgetOther" name="budgetOther" inputmode="numeric" autocomplete="off" aria-describedby="e-budgetOther">円</span>{{ err('budgetOther') }}</div>{{ err('budget') }}</fieldset>
       <fieldset class="q opts opts--2"><legend>形</legend>{{ radio('style','bouquet','花束','紙とリボンで包みます',True) }}{{ radio('style','vase','花瓶つき','そのまま飾れます。5,500円から') }}{{ err('style') }}</fieldset>
       <fieldset class="q sws" id="color" aria-describedby="e-color"><legend>主な色</legend><div>
         {% for k, l, c in [('pink','桃色','#e79aa9'),('red','赤','#b8232f'),('yellow','黄・橙','#eeb03c'),('white','白・緑','#f7f7f2'),('blue','青・紫','#7f78c2'),('any','おまかせ','')] %}<label class="sw"><input type="radio" name="color" value="{{ k }}"><span><i{% if c %} style="background:{{ c }}"{% else %} class="any"{% endif %}></i>{{ l }}</span></label>{% endfor %}</div>{{ err('color') }}</fieldset>
     </div>
-    <div class="q"><label for="wish">ご要望 <small>任意・300字まで</small></label><textarea id="wish" name="wish" rows="3" maxlength="300" placeholder="例：ユリは使わないでください。贈る相手は70代の母です。"></textarea></div>
+    <div class="q"><label for="wish">花についてのご要望 <small>任意・300字まで</small></label><textarea id="wish" name="wish" rows="3" maxlength="300" placeholder="例：70代の母への贈り物です。ユリは入れないでください。"></textarea></div>
     <div class="ord__nav"><button type="button" class="btn" data-next>受け取り方法へ進む</button></div>
   </section>
 
   <section class="step" data-step="2" aria-labelledby="s2" hidden>
-    <h2 class="d" id="s2" tabindex="-1">いつ、どこで受け取りますか</h2>
+    <h2 class="d" id="s2" tabindex="-1">受け取り方法と希望日を選んでください</h2>
     <fieldset class="q opts opts--3" id="method" aria-describedby="e-method method-note"><legend>受け取り方法</legend>
-      {{ radio('method','pickup','店頭で受け取る','無料・花沢駅から徒歩4分') }}{{ radio('method','local','近隣へお届け','世田谷区・目黒区　880円') }}{{ radio('method','ship','宅配便で送る','本州・四国　1,430円') }}
-      <p class="hint" id="method-note" data-ship-note hidden>花瓶つきの商品は割れるおそれがあるため、宅配便では送れません。</p>{{ err('method') }}</fieldset>
-    <div class="q" id="date" role="group" aria-labelledby="date-l" aria-describedby="date-h e-date"><p class="lbl" id="date-l">希望日</p><p class="hint" id="date-h" data-date-hint>先に受け取り方法を選んでください。</p><div class="cal" data-cal></div>{{ err('date') }}</div>
+      {{ radio('method','pickup','店頭で受け取る','無料・花沢駅から歩いて4分') }}{{ radio('method','local','近隣へお届け','世田谷区・目黒区　880円') }}{{ radio('method','ship','宅配便で送る','本州・四国　1,430円') }}
+      <p class="hint" id="method-note" data-ship-note hidden>花瓶つきの商品は、割れるおそれがあるため宅配便では送れません。店頭受け取りか近隣へのお届けをお選びください。</p>{{ err('method') }}</fieldset>
+    <div class="q" id="date" role="group" aria-labelledby="date-l" aria-describedby="date-h e-date"><p class="lbl" id="date-l">希望日</p><p class="hint" id="date-h" data-date-hint>先に受け取り方法を選ぶと、選べる日付が表示されます。</p><div class="cal" data-cal></div>{{ err('date') }}</div>
     <div class="q"><label for="time">時間帯</label><select id="time" name="time" aria-describedby="e-time"><option value="">日付を選んでください</option></select>{{ err('time') }}</div>
     <div data-if="method=local|ship">
       <div class="q"><label for="toName">お届け先のお名前</label><input id="toName" name="toName" autocomplete="off" aria-describedby="e-toName">{{ err('toName') }}</div>
-      <div class="q q--zip"><label for="zip">郵便番号 <small>ハイフンなしでも可</small></label><input id="zip" name="zip" inputmode="numeric" autocomplete="shipping postal-code" aria-describedby="e-zip">{{ err('zip') }}</div>
+      <div class="q q--zip"><label for="zip">郵便番号 <small>ハイフンがなくても入力できます</small></label><input id="zip" name="zip" inputmode="numeric" autocomplete="shipping postal-code" aria-describedby="e-zip">{{ err('zip') }}</div>
       <div class="q"><label for="addr">住所</label><input id="addr" name="addr" autocomplete="shipping street-address" aria-describedby="e-addr">{{ err('addr') }}</div>
     </div>
-    <fieldset class="q opts opts--3"><legend>添えるもの</legend>{{ radio('card','none','なし','',True) }}{{ radio('card','card','メッセージカード','無料・60字まで') }}{{ radio('card','plate','立て札','無料・お祝いとお供えに') }}
-      <div class="q q--in" data-if="card=card|plate"><label for="cardText" data-card-label>カードの文面</label><textarea id="cardText" name="cardText" rows="3" maxlength="60" aria-describedby="e-cardText cardCount"></textarea><p class="hint" id="cardCount" data-card-count>0 / 60字</p>{{ err('cardText') }}</div></fieldset>
+    <fieldset class="q opts opts--3"><legend>花に添えるもの</legend>{{ radio('card','none','なし','',True) }}{{ radio('card','card','メッセージカード','無料・60字まで') }}{{ radio('card','plate','立て札','無料・お祝いとお供えに') }}
+      <div class="q q--in" data-if="card=card|plate"><label for="cardText" data-card-label>カードに書く言葉</label><textarea id="cardText" name="cardText" rows="3" maxlength="60" aria-describedby="e-cardText cardCount"></textarea><p class="hint" id="cardCount" data-card-count>0 / 60字</p>{{ err('cardText') }}</div></fieldset>
     <div class="ord__nav"><button type="button" class="back" data-back>戻る</button><button type="button" class="btn" data-next>お客様の情報へ進む</button></div>
   </section>
 
   <section class="step" data-step="3" aria-labelledby="s3" hidden>
     <h2 class="d" id="s3" tabindex="-1">ご注文される方</h2>
-    <p class="hint">デモのため、実際のお名前や連絡先を入れる必要はありません。<button type="button" class="link" data-sample>見本の内容を入れる</button></p>
+    <p class="hint">これは制作実績のデモです。実際のお名前や電話番号、メールアドレスを入力する必要はありません。<button type="button" class="link" data-sample>入力例を試す</button></p>
     <div class="q"><label for="name">お名前</label><input id="name" name="name" autocomplete="name" aria-describedby="e-name">{{ err('name') }}</div>
     <div class="q"><label for="tel">電話番号</label><input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="e-tel">{{ err('tel') }}</div>
     <div class="q"><label for="email">メールアドレス</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email">{{ err('email') }}</div>
-    <fieldset class="q opts opts--2"><legend>お支払い</legend>{{ radio('pay','store','店頭で支払う','現金・カード・電子マネー',True) }}{{ radio('pay','link','カードで先に支払う','確認後に支払い用のページをお送りします') }}{{ err('pay') }}</fieldset>
+    <fieldset class="q opts opts--2"><legend>お支払い</legend>{{ radio('pay','store','店頭で支払う','現金・カード・電子マネー',True) }}{{ radio('pay','link','クレジットカードで先に支払う','ご注文の確認後、カード払い専用のページをお送りします') }}{{ err('pay') }}</fieldset>
     <div class="ord__nav"><button type="button" class="back" data-back>戻る</button><button type="button" class="btn" data-next>内容を確認する</button></div>
   </section>
 
   <section class="step" data-step="4" aria-labelledby="s4" hidden>
-    <h2 class="d" id="s4" tabindex="-1">この内容でよろしいですか</h2>
+    <h2 class="d" id="s4" tabindex="-1">ご注文内容に間違いはありませんか</h2>
     <div data-review></div>
-    <p class="demo">ボタンを押しても、注文は送信されません。</p>
+    <p class="demo">これはデモです。ボタンを押しても注文は送信されず、料金もかかりません。</p>
     <div class="ord__nav"><button type="button" class="back" data-back>戻る</button><button type="submit" class="btn">注文を確定する（デモ）</button></div>
   </section>
 
   <section class="step done" data-step="5" aria-labelledby="s5" hidden>
-    <h2 class="d" id="s5" tabindex="-1">デモはここまでです</h2>
-    <p>注文は送信されていません。実際のサイトでは、ここで受付番号を表示し、店とお客様の両方に確認メールが届きます。</p>
+    <h2 class="d" id="s5" tabindex="-1">ご注文のデモはここまでです</h2>
+    <p>注文は送信されていません。実際のサイトでは、ここに受付番号が表示され、店とお客様の両方に確認メールが届きます。</p>
     <div data-done></div>
-    <p class="links"><a class="btn" href="flowers.html">花の一覧に戻る</a><button type="button" class="link" data-restart>最初から試す</button></p>
+    <p class="links"><a class="btn" href="flowers.html">花の一覧に戻る</a><button type="button" class="link" data-restart>もう一度最初から試す</button></p>
   </section>
 </form>
 <aside class="slip" aria-label="注文内容" data-slip-box>

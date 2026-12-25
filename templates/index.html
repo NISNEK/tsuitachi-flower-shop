@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}花屋 ついたち｜世田谷・花沢の花束とアレンジメント{% endblock %}
-{% block desc %}毎月ついたちに店の花が入れ替わる、世田谷・花沢の花屋です。花束は2,750円から。予算と用途を選んで、花束やアレンジメントを注文できます。{% endblock %}
+{% block desc %}毎月1日に、その月の主役の花が並ぶ、世田谷・花沢の花屋です。花束は2,750円から。用途と予算を選んで、花束や花瓶つきのアレンジメントを注文できます。{% endblock %}
 {% block theme %}#dcb0b7{% endblock %}
 {% block body %}is-home{% endblock %}
 {% block preload %}
@@ -10,7 +10,8 @@
 {% block main %}
 <section class="hero" aria-labelledby="hero-t">
   <picture class="hero__layer"><source media="(max-aspect-ratio:1/1)" srcset="assets/img/hero-m.webp" width="960" height="1548"><img src="assets/img/hero-1600.webp" srcset="assets/img/hero-1600.webp 1600w, assets/img/hero-2400.webp 2400w" sizes="100vw" width="1600" height="1513" alt="桃色の背景の前に並んだ、桃色と杏色のラナンキュラス" fetchpriority="high"></picture>
-  <h1 class="hero__title d" id="hero-t"><span>毎月、</span><span>ついたちに</span><br><span>花が変わる。</span></h1>
+  <div class="hero__copy"><h1 class="hero__title d" id="hero-t"><span>毎月1日、</span><span>新しい旬の花が</span><br><span>待っています。</span></h1>
+  <p class="hero__lead">世田谷・花沢の花屋です。<br>用途と予算から、花束を選べます。</p></div>
   <picture class="hero__layer hero__fg" aria-hidden="true"><source media="(max-aspect-ratio:1/1)" srcset="assets/img/hero-fg-m.webp"><img src="assets/img/hero-fg-1600.webp" srcset="assets/img/hero-fg-1600.webp 1600w, assets/img/hero-fg-2400.webp 2400w" sizes="100vw" width="1600" height="1513" alt=""></picture>
   <a class="hero__tag" href="products/ranunculus.html">
     <span class="hero__tag-m">1月の花</span>
@@ -20,10 +21,10 @@
 </section>
 
 <section class="jan">
-  <h2 class="jan__title d"><span>ラナンキュラスは、</span><span>飾ってから</span><span>大きくなる。</span></h2>
+  <h2 class="jan__title d"><span>ラナンキュラスは、</span><span>飾ってから</span><span>大きく開く。</span></h2>
   <div class="jan__img" data-reveal>{{ m.pic('ran-hang','上からも下からも伸びる、開き方の違うラナンキュラス',560,1100,0.6667,'(min-width:900px) 38vw, 78vw') }}</div>
   <div class="jan__text">
-    <p>仕入れたときはビー玉くらいのつぼみが、水に挿して3日ほどで、手のひらに乗る大きさまで開きます。1月は茎が締まっていて、いちばん長く飾れる時期です。</p>
+    <p>仕入れたときはビー玉くらいのつぼみが、水に挿して3日ほどで、手のひらに乗る大きさまで開きます。1月は茎がしっかりしていて、いちばん長く飾れる時期です。</p>
     <dl class="facts">
       <div><dt>店に並ぶ期間</dt><dd>1月5日〜31日</dd></div>
       <div><dt>日もち</dt><dd>7〜10日</dd></div>
@@ -36,17 +37,18 @@
 <section class="flow" aria-labelledby="flow-t">
   <div class="flow__head">
     <h2 class="d" id="flow-t">いま、店にある花</h2>
-    <p><button type="button" class="flow__stop" data-flow-stop aria-pressed="false">流れを止める</button><a class="more" href="flowers.html">{{ products | length }}点すべて見る</a></p>
+    <p><button type="button" class="flow__stop" data-flow-stop aria-pressed="false">流れを止める</button></p>
   </div>
   <div class="flow__view" data-flow tabindex="0" role="region" aria-label="商品の写真。横にスクロールできます">
     <ul class="flow__row">
       {% for id in ['tulip-red','yellow-vase','pale-pink','red-vase','dry-vase','anemone','peach-vase','tulip-pink','sweetpea','rose-eucalyptus','orange-vase','dry-white'] %}{% set p = by[id] %}
-      <li class="flow__item flow__item--{{ loop.index0 % 4 }}">
-        <a href="products/{{ p.id }}.html" draggable="false"><span class="flow__img">{{ m.pic('p-' ~ p.id,'',480,1080,0.8,'(min-width:900px) 24vw, 62vw') }}</span><span class="flow__name">{{ p.name }}</span>{{ m.price(p) }}</a>
+      <li class="flow__item">
+        <a href="products/{{ p.id }}.html" draggable="false"><span class="flow__img">{{ m.pic('p-' ~ p.id,'',480,1080,0.8,'(min-width:900px) 19vw, 44vw') }}</span><span class="flow__name">{{ p.name }}</span>{{ m.price(p) }}</a>
       </li>
       {% endfor %}
     </ul>
   </div>
+  <p class="flow__all"><a class="more" href="flowers.html">{{ products | length }}点すべて見る</a></p>
 </section>
 
 <section class="year" aria-labelledby="year-t" data-year>
@@ -56,8 +58,8 @@
     <p class="year__cap" aria-live="polite"><b data-year-n>1月</b><span class="d" data-year-f>{{ months[0][1] }}</span><span data-year-t>{{ months[0][2] }}</span></p>
   </div>
   <div class="year__side">
-    <h2 class="d" id="year-t">月ごとに、<br>主役の花がひとつ。</h2>
-    <p>毎月1日に、店のいちばん広い棚をその月の花に入れ替えます。1年分の予定です。天候で前後することがあります。</p>
+    <h2 class="d" id="year-t">毎月、<br>主役の花がひとつ。</h2>
+    <p>毎月1日に、店のいちばん広い棚をその月の花に入れ替えます。1年分の予定です。天候によって前後することがあります。</p>
     <ol class="year__list">
       {% for n, f, t in months %}<li><button type="button" data-m="{{ n }}" data-f="{{ f }}" data-t="{{ t }}" aria-pressed="{{ 'true' if n == 1 else 'false' }}"><b>{{ n }}</b><span class="d">{{ f }}</span></button></li>
       {% endfor %}
@@ -66,10 +68,10 @@
 </section>
 
 <section class="occ" aria-labelledby="occ-t">
-  <h2 class="d" id="occ-t">贈る用事から選ぶ</h2>
+  <h2 class="d" id="occ-t">用途から花を選ぶ</h2>
   <a class="occ__a" href="flowers.html?for=birthday"><span class="occ__img" data-reveal>{{ m.pic('p-peach-vase-b','杏色のバラのアレンジメント',480,1080,0.8,'(min-width:900px) 46vw, 92vw') }}</span><strong class="d">誕生日</strong><span>好きな色がわかれば十分です。5,000円前後の花束がいちばん選ばれています。</span></a>
-  <a class="occ__b" href="flowers.html?for=anniversary"><span class="occ__img" data-reveal>{{ m.pic('p-tulip-red-b','茶色の紙で包んだ赤いチューリップ',480,1080,0.8,'(min-width:900px) 28vw, 60vw') }}</span><strong class="d">結婚記念日</strong><span>年数と同じ本数で束ねることもできます。</span></a>
-  <a class="occ__c" href="flowers.html?for=opening"><span class="occ__img" data-reveal>{{ m.pic('p-lily-vase','白い百合と赤紫のカーネーションのアレンジメント',480,1080,0.8,'(min-width:900px) 24vw, 60vw') }}</span><strong class="d">開店・開業祝い</strong><span>立て札は無料です。16,500円から。</span></a>
+  <a class="occ__b" href="flowers.html?for=anniversary"><span class="occ__img" data-reveal>{{ m.pic('p-tulip-red-b','茶色の紙で包んだ赤いチューリップ',480,1080,0.8,'(min-width:900px) 23vw, 46vw') }}</span><strong class="d">結婚記念日</strong><span>年数と同じ本数で束ねることもできます。</span></a>
+  <a class="occ__c" href="flowers.html?for=opening"><span class="occ__img" data-reveal>{{ m.pic('p-lily-vase','白い百合と赤紫のカーネーションのアレンジメント',480,1080,0.8,'(min-width:900px) 23vw, 46vw') }}</span><strong class="d">開店・開業祝い</strong><span>立て札は無料です。16,500円から。</span></a>
   <ul class="occ__list">
     {% for k in ['thanks','farewell','visit','condolence','home'] %}<li><a href="flowers.html?for={{ k }}">{{ fors[k] }}</a></li>
     {% endfor %}
@@ -87,7 +89,7 @@
       <span><label class="vh" for="mk-c">色</label><select id="mk-c" name="color"><option value="pink">桃色</option><option value="red">赤</option><option value="yellow">黄・橙</option><option value="white">白・緑</option><option value="blue">青・紫</option><option value="any">おまかせの色</option></select>の</span>
       <span><label class="vh" for="mk-s">形</label><select id="mk-s" name="style"><option value="bouquet">花束</option><option value="vase">花瓶つき</option></select>を。</span>
     </p>
-    <p>ここで選んだ内容のまま、注文フォームに進めます。あとから変更できます。</p>
+    <p>下線のところを押すと、変更できます。選んだ内容で注文フォームに進みます。</p>
     <button class="btn btn--light" type="submit">この内容で注文に進む</button>
   </form>
 </section>
@@ -95,10 +97,10 @@
 <section class="visit" aria-labelledby="visit-t">
   <div class="visit__img"><div data-drift>{{ m.pic('shop-front','店先に並んだブリキのバケツと、桃色や紫の花',900,1800,1.6,'100vw') }}</div></div>
   <div class="visit__card">
-    <h2 class="d" id="visit-t">店は、花沢駅から<br>歩いて4分です。</h2>
+    <h2 class="d" id="visit-t">花沢駅から<br>歩いて4分です。</h2>
+    <p>東京都世田谷区花沢町3-12-8<br>10:00–19:00　火曜定休</p>
     <p class="status" data-status>10:00–19:00　火曜定休</p>
-    <p>市場へ仕入れに行くのは月・水・金です。花はひと晩水を吸わせてから翌朝に並べるので、種類が多いのは木曜と土曜の朝。花瓶を持ってきていただければ、合う長さに切って、その場で挿します。</p>
-    <p>東京都世田谷区花沢町3-12-8</p>
+    <p>市場へ仕入れに行くのは月・水・金です。花はひと晩水を吸わせてから翌朝に並べるので、種類が多いのは木曜と土曜の朝。花瓶をお持ちいただければ、合う長さに切って、その場で挿します。</p>
     <a class="btn" href="shop.html">店とアクセスを見る</a>
   </div>
 </section>

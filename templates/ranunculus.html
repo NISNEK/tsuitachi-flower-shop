@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}ラナンキュラスを長く飾る｜1月の花｜花屋 ついたち{% endblock %}
-{% block desc %}1月の花、ラナンキュラスの選び方と飾り方。水の量、茎の切り方、開きすぎた花の楽しみ方を店の人が説明します。{% endblock %}
+{% block desc %}1月の花、ラナンキュラスの選び方と飾り方をご紹介します。水の量や茎の切り方、開ききった花の楽しみ方まで、店で実践している方法をまとめました。{% endblock %}
 {% block theme %}#dcb0b7{% endblock %}
 {% block body %}is-feat{% endblock %}
 {% block main %}
@@ -10,18 +10,18 @@
   <h1 class="d">ラナンキュラスを<br>長く飾る</h1>
   <p>1月の花の特集　2026年12月18日</p>
 </header>
-<div class="ft__lead"><p>花びらが重いわりに、茎は中が空洞でやわらかい花です。店でも、届いた日に首が折れることがあります。少し気をつけるだけで、飾れる日数が倍近く変わります。</p></div>
+<div class="ft__lead"><p>花びらがたくさん重なるラナンキュラス。茎の中は空洞でやわらかく、店でも、届いた日に花の重みで首が折れてしまうことがあります。飾り方を少し工夫するだけで、長く楽しめます。</p></div>
 <section class="ft__steps" aria-label="飾り方">
-  <div><b>1</b><h2 class="d">茎は、まっすぐ切る</h2><p>切り口をつぶさないように、よく切れるはさみで水平に。バラのように斜めに切る必要はありません。</p></div>
-  <div><b>2</b><h2 class="d">水は5cmまで</h2><p>深い水に浸けると、茎が傷んで曲がります。花瓶の底に5cmほど入れて、毎日替えてください。</p></div>
-  <div><b>3</b><h2 class="d">暖房から離す</h2><p>10度前後の玄関なら10日ほど。20度を超える居間では1週間が目安です。夜だけ涼しい部屋に移すのも効きます。</p></div>
+  <div><b>1</b><h2 class="d">茎は、まっすぐ切る</h2><p>切り口をつぶさないよう、よく切れるはさみでまっすぐ切ります。バラのように斜めに切る必要はありません。</p></div>
+  <div><b>2</b><h2 class="d">花瓶の水は5cmまで</h2><p>深い水に浸けると茎が傷んで曲がってしまいます。花瓶の底から5cmほど水を入れ、毎日取り替えてください。</p></div>
+  <div><b>3</b><h2 class="d">暖房の風を避けて置く</h2><p>10度前後の玄関なら10日ほど、20度を超える居間では1週間ほど楽しめます。夜だけでも涼しい部屋に移すと、花が長もちします。</p></div>
+  <p class="ft__go"><a class="btn" href="products/ranunculus.html">ラナンキュラスの花束を選ぶ</a></p>
 </section>
 <section class="ft__two">
   <div data-reveal>{{ m.pic('ran-three','開き方の違う3本のラナンキュラス',560,1100,0.6667,'(min-width:900px) 40vw, 80vw') }}</div>
-  <div><h2 class="d">つぼみと、開いた花を混ぜて選ぶ</h2><p>開いた花だけを選ぶと、3日目にはそろって終わります。店では、開いた花が3割、半開きが5割、色の見えたつぼみを2割くらいで束ねています。</p><p>緑のままの固いつぼみは、切ったあとは開かないことが多いので入れていません。</p>
-  <h2 class="d">開ききったら、短く切って皿へ</h2><p>花びらが後ろに反ってきたら、首のすぐ下で切って、水を張った浅い皿に浮かべます。あと2日ほど楽しめます。</p>
-  <p class="links"><a class="btn" href="products/ranunculus.html">1月の花束を見る</a></p></div>
+  <div><h2 class="d">つぼみと、開いた花を混ぜて選ぶ</h2><p>開いた花ばかりを選ぶと、3日目にはみんな開ききってしまいます。店では、開いた花を3割、半開きの花を5割、色が見え始めたつぼみを2割くらいにして束ねています。</p><p>緑色のままの固いつぼみは、切ったあとに開かないことが多いため、花束には入れていません。</p>
+  <h2 class="d">開ききった花は、短く切ってお皿に浮かべる</h2><p>花びらが後ろに反ってきたら、花の首のすぐ下で茎を切ります。水を張った浅いお皿に浮かべると、あと2日ほど楽しめます。</p></div>
 </section>
 </article>
-<section class="rel" aria-labelledby="rel-t"><h2 class="d" id="rel-t">この時期の、ほかの花</h2><div class="rel__row">{% for i in ['tulip-red','sweetpea','yellow-vase','anemone'] %}{{ m.card(by[i]) }}{% endfor %}</div></section>
+<section class="rel" aria-labelledby="rel-t"><h2 class="d" id="rel-t">この時期に楽しめる、ほかの花</h2><div class="rel__row">{% for i in ['tulip-red','sweetpea','yellow-vase','anemone'] %}{{ m.card(by[i]) }}{% endfor %}</div></section>
 {% endblock %}

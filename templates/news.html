@@ -3,7 +3,7 @@
 {% block desc %}営業日の変更、季節の花の入荷、教室のお知らせです。{% endblock %}
 {% block main %}
 <h1 class="d page-t">お知らせ</h1>
-<a class="feat" href="ranunculus.html">{{ m.pic('ran-stand','桃色の背景の前に伸びたラナンキュラス',800,1600,1.6,'100vw',True) }}<span><small>1月の特集</small><strong class="d">ラナンキュラスを<br>長く飾る</strong></span></a>
+<a class="feat" href="ranunculus.html">{{ m.pic('ran-stand','桃色の背景の前に伸びたラナンキュラス',800,1600,1.6,'100vw',True) }}<span><small>1月の花の特集</small><strong class="d">ラナンキュラスを<br>長く飾る</strong></span></a>
 <div class="news">
 {% for n in news %}
 <article id="{{ n.id }}"><p><time datetime="{{ n.date }}">{{ n.date | replace('-', '.') }}</time><span>{{ n.cat }}</span></p><div><h2>{{ n.title }}</h2>{% for b in n.body %}<p>{{ b }}</p>{% endfor %}{% if n.link is defined %}<p><a class="more" href="{{ n.link[0] }}">{{ n.link[1] }}</a></p>{% endif %}</div></article>

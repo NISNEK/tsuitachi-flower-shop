@@ -3,11 +3,11 @@
 {% block desc %}{{ p.lead }}{% endblock %}
 {% block body %}is-product{% endblock %}
 {% block main %}
-<nav class="crumb" aria-label="現在地"><a href="../flowers.html">花をえらぶ</a><a href="../flowers.html?cat={{ p.cat }}">{{ cats[p.cat] }}</a></nav>
+<nav class="crumb" aria-label="現在地"><a href="../flowers.html">花を選ぶ</a><a href="../flowers.html?cat={{ p.cat }}">{{ cats[p.cat] }}</a></nav>
 <div class="prod">
   <div class="prod__pics">
     {{ m.pic('p-' ~ p.id, p.name ~ '。全体の写真',480,1080,0.8,'(min-width:900px) 48vw, 100vw',True,'prod__main') }}
-    {{ m.pic('p-' ~ p.id ~ '-b', p.name ~ '。花に近づいた写真',480,1080,0.8,'(min-width:900px) 30vw, 70vw',False,'prod__sub') }}
+    {{ m.pic('p-' ~ p.id ~ '-b', p.name ~ '。花のアップ写真',480,1080,0.8,'(min-width:900px) 52vw, 88vw',False,'prod__sub') }}
   </div>
   <div class="prod__info">
     <h1 class="d">{{ p.name }}</h1>
@@ -18,9 +18,9 @@
         {% for s in p.sizes %}<label><input type="radio" name="size" value="{{ s.label }}" data-price="{{ s.price | yen }}"{% if loop.first %} checked{% endif %}><span><b>{{ s.label }}</b><span>{{ s.note }}</span><b class="yen">{{ s.price | yen }}<small>円</small></b></span></label>
         {% endfor %}
       </fieldset>
+      <p class="prod__ship">{% if p.ship %}店頭受け取り・近隣へのお届け・宅配便に対応しています。{% else %}店頭受け取りか、近隣へのお届けになります。宅配便では送れません。{% endif %}<a href="../guide.html">料金を見る</a></p>
       <div class="buy"><p class="buy__price"><span data-price-out>{{ p.sizes[0].price | yen }}</span><small>円（税込）</small></p><button class="btn" type="submit">この花を注文する</button></div>
     </form>
-    <p class="prod__ship">{% if p.ship %}店頭受け取り・近隣へのお届け・宅配便に対応しています。{% else %}店頭受け取りか、近隣へのお届けになります。宅配便では送れません。{% endif %}<a href="../guide.html">料金を見る</a></p>
     <dl class="spec">
       <div><dt>入っている花</dt><dd>{{ p.flowers }}</dd></div>
       <div><dt>寸法</dt><dd>{{ p.size }}</dd></div>
@@ -28,9 +28,9 @@
       <div><dt>飾り方</dt><dd>{{ p.care }}</dd></div>
       <div><dt>向いている用途</dt><dd>{% for f in p.fors %}<a href="../flowers.html?for={{ f }}">{{ fors[f] }}</a>{% endfor %}</dd></div>
     </dl>
-    <p class="prod__note">花は入荷によって替わります。色と大きさ、全体の雰囲気は写真に合わせます。</p>
+    <p class="prod__note">入荷によって花が変わることがあります。色と大きさ、全体の雰囲気は写真に合わせます。</p>
   </div>
 </div>
-<section class="rel" aria-labelledby="rel-t"><h2 class="d" id="rel-t">近い色や大きさの花</h2><div class="rel__row">{% for q in related %}{{ m.card(q) }}{% endfor %}</div></section>
+<section class="rel" aria-labelledby="rel-t"><h2 class="d" id="rel-t">似た色や大きさの花</h2><div class="rel__row">{% for q in related %}{{ m.card(q) }}{% endfor %}</div></section>
 {% endblock %}
 {% block bar %}{% endblock %}

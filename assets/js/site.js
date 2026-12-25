@@ -26,7 +26,7 @@
 
   const status = () => {
     const n = jst(), hol = (n.m === 12 && n.d === 31) || (n.m === 1 && n.d <= 4), off = hol || n.w === 'Tue', open = !off && n.h >= 10 && n.h < 19;
-    $$('[data-status]').forEach((e) => { e.classList.toggle('is-open', open); e.textContent = open ? 'ただいま営業中。19:00まで' : hol ? '年末年始のお休みです。1月5日から営業します' : n.w === 'Tue' ? '本日は定休日です。明日は10:00から' : n.h < 10 ? '本日は10:00から営業します' : '本日の営業は終わりました。10:00–19:00　火曜定休'; });
+    $$('[data-status]').forEach((e) => { e.classList.toggle('is-open', open); e.textContent = open ? 'ただいま営業中。19:00まで' : hol ? '年末年始のお休み中です。1月5日から営業します' : n.w === 'Tue' ? '本日は火曜定休です。明日は10:00から営業します' : n.h < 10 ? '本日は10:00から営業します' : '本日の営業は終わりました。10:00–19:00　火曜定休'; });
   };
 
   const flow = () => { // ゆっくり流れる写真。触る・合わせる・止める で止まる

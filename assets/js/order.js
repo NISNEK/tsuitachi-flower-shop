@@ -55,18 +55,18 @@
     $$('[data-if]', form).forEach((e) => { const [k, v] = e.dataset.if.split('='); e.hidden = !v.split('|').includes(val(k)); });
     const ship = $('input[name=method][value=ship]', form), cs = canShip(); ship.disabled = !cs; $('[data-ship-note]').hidden = cs; if (!cs && ship.checked) { ship.checked = false; date = ''; }
     const pickup = val('method') === 'pickup', st = $('input[name=pay][value=store]', form); st.disabled = !pickup; if (!pickup && st.checked && val('method')) $('input[name=pay][value=link]', form).checked = true;
-    const plate = val('card') === 'plate'; $('[data-card-label]').textContent = plate ? '立て札の文字' : 'カードの文面'; E.cardText.placeholder = plate ? '例：祝 御開店　株式会社○○' : '例：お誕生日おめでとう。'; $('[data-card-count]').textContent = `${E.cardText.value.length} / 60字`;
+    const plate = val('card') === 'plate'; $('[data-card-label]').textContent = plate ? '立て札の文字' : 'カードに書く言葉'; E.cardText.placeholder = plate ? '例：祝 御開店　株式会社○○' : '例：お誕生日おめでとう。'; $('[data-card-count]').textContent = `${E.cardText.value.length} / 60字`;
     const b = base(); $('[data-total]').textContent = b ? yen(b + (FEE[val('method')] || 0)) : '—';
     $('[data-slip]').innerHTML = rows().map(([, k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
     const im = item()?.id || (val('mode') === 'custom' && val('color') && (val('style') === 'vase' ? LOOKV : LOOK)[val('color')]), box = $('[data-slip-img]'); box.hidden = !im;
-    if (im && box.dataset.k !== im) { box.dataset.k = im; box.innerHTML = `<img src="assets/img/p-${im}-b-480.webp" width="480" height="600" alt=""><small class="hint">${item() ? '選んだ商品' : '近い色で作った例'}</small>`; }
+    if (im && box.dataset.k !== im) { box.dataset.k = im; box.innerHTML = `<img src="assets/img/p-${im}-b-480.webp" width="480" height="600" alt=""><small class="hint">${item() ? '選んだ商品' : '似た色で作った例'}</small>`; }
   };
 
   // --- 入力の確認
   const RULE = {
     1: () => val('mode') === 'item' ? [['goods', !item() && '商品を選んでください']] : [['for', !val('for') && '用途を選んでください'], ['budget', !val('budget') && '予算を選んでください'], ['budgetOther', val('budget') === 'other' && (base() < 2200 ? '2,200円以上の金額を入れてください' : base() > 100000 && '10万円を超えるご注文は、お電話でご相談ください')], ['style', val('style') === 'vase' && base() && base() < 5500 && !(val('budget') === 'other' && base() < 2200) && '花瓶つきは5,500円から作れます。予算か形を変えてください'], ['color', !val('color') && '主な色を選んでください']],
     2: () => [['method', !val('method') && '受け取り方法を選んでください'], ['date', !date && '希望日を選んでください'], ['time', !val('time') && '時間帯を選んでください'], ...(val('method') === 'local' || val('method') === 'ship' ? [['toName', !val('toName') && 'お届け先のお名前を入れてください'], ['zip', !/^\d{7}$/.test(val('zip').normalize('NFKC').replace(/[^\d]/g, '')) && '郵便番号を7桁で入れてください'], ['addr', !val('addr') ? '住所を入れてください' : val('method') === 'local' && !/世田谷区|目黒区/.test(val('addr')) && '近隣へのお届けは世田谷区と目黒区だけです。ほかの地域は宅配便か店頭受け取りをお選びください']] : []), ['cardText', val('card') !== 'none' && !val('cardText') && '添える文字を入れてください']],
-    3: () => [['name', !val('name') && 'お名前を入れてください'], ['tel', !/^0\d{9,10}$/.test(val('tel').normalize('NFKC').replace(/[^\d]/g, '')) && '電話番号を市外局番から入れてください'], ['email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')) && 'メールアドレスの形を確認してください'], ['pay', !val('pay') && 'お支払い方法を選んでください']],
+    3: () => [['name', !val('name') && 'お名前を入れてください'], ['tel', !/^0\d{9,10}$/.test(val('tel').normalize('NFKC').replace(/[^\d]/g, '')) && '電話番号を市外局番から入れてください'], ['email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')) && 'メールアドレスを確認してください'], ['pay', !val('pay') && 'お支払い方法を選んでください']],
   };
   const target = (id) => document.getElementById(id) || $(`input[name="${id}"]`, form);
   const show = (id, msg) => { const e = $('#e-' + id); if (!e) return; e.hidden = !msg; e.textContent = msg || ''; const t = target(id); if (t?.matches('input:not([type=radio]),select,textarea')) t.setAttribute('aria-invalid', !!msg); };
@@ -79,7 +79,7 @@
 
   const review = () => {
     const g = (n, t, r) => `<div class="rev"><h3>${t}<button type="button" class="link" data-edit="${n}" aria-label="${t}を変更する">変更する</button></h3><dl>${r.filter((x) => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`, r = rows(), s = (n) => r.filter((x) => x[0] === n).map((x) => x.slice(1)), f = FEE[val('method')], to = val('method') !== 'pickup';
-    return g(1, '花の内容', [...s(1), ['ご要望', val('wish')]]) + g(2, '受け取り方', [...s(2), ...(to ? [['お届け先', `${val('toName')} 様\n〒${val('zip').normalize('NFKC').replace(/[^\d]/g, '').replace(/^(.{3})/, '$1-')}\n${val('addr')}`]] : []), [val('card') === 'plate' ? '立て札' : 'カード', val('card') === 'none' ? 'なし' : val('cardText')]]) + g(3, 'ご注文される方', [['お名前', val('name')], ['電話番号', val('tel')], ['メール', val('email')], ['お支払い', label('pay')]]) + `<div class="rev"><dl><div class="is-total"><dt>合計（税込）</dt><dd>${yen(base() + f)}</dd></div></dl></div>`;
+    return g(1, '花の内容', [...s(1), ['花についてのご要望', val('wish')]]) + g(2, '受け取り方法', [...s(2), ...(to ? [['お届け先', `${val('toName')} 様\n〒${val('zip').normalize('NFKC').replace(/[^\d]/g, '').replace(/^(.{3})/, '$1-')}\n${val('addr')}`]] : []), [val('card') === 'plate' ? '立て札' : 'カード', val('card') === 'none' ? 'なし' : val('cardText')]]) + g(3, 'ご注文される方', [['お名前', val('name')], ['電話番号', val('tel')], ['メールアドレス', val('email')], ['お支払い', label('pay')]]) + `<div class="rev"><dl><div class="is-total"><dt>合計（税込）</dt><dd>${yen(base() + f)}</dd></div></dl></div>`;
   };
   const go = (n, push = true) => {
     step = n; $$('[data-step]', form).forEach((e) => { e.hidden = +e.dataset.step !== n; }); $('[data-sum]').hidden = true;
