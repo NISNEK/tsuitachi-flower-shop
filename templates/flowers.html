@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}花をえらぶ｜花屋 ついたち{% endblock %}
+{% block desc %}花束、花瓶つきのアレンジメント、ドライフラワーの一覧です。種類・用途・予算で絞り込めます。2,200円から22,000円まで。{% endblock %}
+{% block main %}
+<div class="list-head">
+  <h1 class="d">花をえらぶ</h1>
+  <p>価格はすべて税込です。花瓶つきの商品は、店頭受け取りか近隣へのお届けになります。</p>
+</div>
+<form class="filter" data-filter aria-label="商品の絞り込み">
+  <fieldset class="filter__cats"><legend class="vh">種類</legend>
+    <label><input type="radio" name="cat" value="" checked><span>すべて</span></label>
+    {% for k, l in cats.items() %}<label><input type="radio" name="cat" value="{{ k }}"><span>{{ l }}</span></label>
+    {% endfor %}
+  </fieldset>
+  <div class="filter__sel">
+    <label><span>用途</span><select name="for"><option value="">指定なし</option>{% for k, l in fors.items() %}<option value="{{ k }}">{{ l }}</option>{% endfor %}</select></label>
+    <label><span>予算</span><select name="price"><option value="">指定なし</option><option value="0-5000">5,000円まで</option><option value="5000-10000">5,000〜10,000円</option><option value="10000-99999">10,000円から</option></select></label>
+    <label><span>並び</span><select name="sort"><option value="">おすすめ順</option><option value="low">価格の低い順</option><option value="high">価格の高い順</option></select></label>
+  </div>
+</form>
+<p class="filter__count" role="status" data-count>{{ products | length }}点</p>
+<div class="grid" data-grid>
+  {% for p in products %}
+  <div class="grid__cell" data-cat="{{ p.cat }}" data-for="{{ p.fors | join(' ') }}" data-prices="{{ p.sizes | map(attribute='price') | join(' ') }}" data-min="{{ p.min }}" data-i="{{ loop.index0 }}" style="view-transition-name:c-{{ p.id }}">{{ m.card(p, h='h2', eager=loop.index < 3) }}</div>
+  {% endfor %}
+</div>
+<div class="empty" data-empty hidden>
+  <p class="d">この条件に合う花は、いま店にありません。</p>
+  <p>条件をゆるめるか、オーダーメイドでご相談ください。予算に合わせてお作りします。</p>
+  <p class="links"><button type="button" class="btn" data-reset>条件をすべて外す</button><a class="more" href="order.html">オーダーメイドで頼む</a></p>
+</div>
+<aside class="ask">
+  {{ m.pic('hand-pale','白い芍薬と桃色の紫陽花を束ねている手元',560,1100,0.8,'(min-width:900px) 30vw, 60vw') }}
+  <div><h2 class="d">一覧にない花束も作ります</h2><p>予算と色、渡す場面を教えてください。決めきれないところは「おまかせ」で大丈夫です。3日前までにご注文ください。</p><a class="btn" href="order.html">オーダーメイドで頼む</a></div>
+</aside>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}店とアクセス｜世田谷区花沢町の花屋 ついたち{% endblock %}
+{% block desc %}花沢駅 南口から歩いて4分。10:00–19:00、火曜定休。市場へ仕入れに行くのは月・水・金です。地図とよくある質問。{% endblock %}
+{% block theme %}#2c1119{% endblock %}
+{% block body %}is-shop{% endblock %}
+{% block main %}
+<div class="shop-top"><div data-drift>{{ m.pic('shop-front','店先に並んだブリキのバケツと、桃色や紫の花',900,1800,1.6,'100vw',True) }}</div>
+<h1 class="d">店とアクセス</h1></div>
+<section class="access" aria-labelledby="ac-t">
+  <div class="access__info">
+    <h2 class="d" id="ac-t">花沢駅 南口から<br>歩いて4分</h2>
+    <p class="status" data-status>10:00–19:00　火曜定休</p>
+    <dl class="spec">
+      <div><dt>住所</dt><dd>東京都世田谷区花沢町3-12-8 1階</dd></div>
+      <div><dt>営業時間</dt><dd>10:00–19:00</dd></div>
+      <div><dt>定休日</dt><dd>火曜（12月31日〜1月4日は休み）</dd></div>
+      <div><dt>電話</dt><dd><a href="tel:0300000000">03-0000-0000</a></dd></div>
+      <div><dt>道順</dt><dd>南口を出て左へ。商店街をまっすぐ進み、橋を渡って2軒目です。</dd></div>
+      <div><dt>駐車場</dt><dd>店の前に1台。受け取りの方は15分まで停められます。</dd></div>
+    </dl>
+  </div>
+  <figure class="map">
+    <svg viewBox="0 0 640 560" role="img" aria-label="花沢駅の南口から商店街を通り、橋を渡って2軒目に店がある地図">
+      <rect width="640" height="560" fill="#f8f7f8"/>
+      <g fill="#ebe9ec"><path d="M0 110h150v120H0zM190 110h180v120H190zM410 110h230v120H410zM0 270h150v90H0zM190 270h180v90H190zM410 270h230v90H410zM0 480h150v80H0zM190 480h180v80H190zM410 480h230v80H410z"/></g>
+      <path d="M-10 425c150-28 260 20 380-4s190-26 290-6" fill="none" stroke="#c3d3dc" stroke-width="34"/>
+      <path d="M-10 60h660" stroke="#33101c" stroke-width="7"/><path d="M-10 60h660" stroke="#f8f7f8" stroke-width="3" stroke-dasharray="16 16"/>
+      <rect x="210" y="42" width="130" height="36" rx="3" fill="#33101c"/><text x="275" y="66" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">花沢駅</text>
+      <path d="M275 78v14h115v384" fill="none" stroke="#8c1538" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/>
+      <path d="M372 402v44M408 402v44" stroke="#33101c" stroke-width="3"/>
+      <text x="290" y="112" font-size="15" text-anchor="end" fill="#33101c">南口</text>
+      <text x="352" y="180" font-size="16" fill="#5d4650" style="writing-mode:vertical-rl">花沢商店街</text>
+      <text x="425" y="150" font-size="15" fill="#5d4650">郵便局</text><text x="425" y="310" font-size="15" fill="#5d4650">パン屋</text><text x="60" y="432" font-size="15" fill="#4c6572">花沢川</text><text x="418" y="400" font-size="15" fill="#33101c">橋</text>
+      <circle cx="390" cy="492" r="17" fill="#8c1538"/><circle cx="390" cy="492" r="7" fill="none" stroke="#fff" stroke-width="2.500"/><text x="418" y="499" font-size="21" font-weight="700" fill="#8c1538">ついたち</text>
+    </svg>
+    <figcaption>架空の町の地図です。</figcaption>
+  </figure>
+</section>
+<section class="about" aria-labelledby="ab-t">
+  <h2 class="d" id="ab-t">店のこと</h2>
+  <div class="about__a">{{ m.pic('shop-inside','白いれんがの壁と木の台に花が並ぶ店内',800,1400,1.5,'(min-width:900px) 60vw, 100vw') }}</div>
+  <div class="about__text">
+    <h3>毎月1日に棚を入れ替えます</h3><p>店名の「ついたち」は、開店した2016年4月1日からつけました。月の初めに、いちばん広い棚をその月の花だけにします。同じ花の色違いや咲き方の違いを、見比べて選べます。</p>
+    <h3>花は、ひと晩水を吸わせてから</h3><p>市場から届いた花は、葉を落として茎を切り、バケツでひと晩休ませます。店に出すのは翌朝です。届いた日に買える花には、札にそう書いています。</p>
+    <h3>1輪から包みます</h3><p>1輪330円くらいから。花瓶を持ってきていただければ、合う長さに切ってその場で挿します。</p>
+  </div>
+  <div class="about__b" data-reveal>{{ m.pic('hand-tie','桃色の紫陽花の茎を束ねている手元',560,1100,0.8,'(min-width:900px) 28vw, 62vw') }}</div>
+  <div class="about__c" data-reveal>{{ m.pic('shop-shelf','トルコキキョウと薄茶色のバラが並んだ棚',560,1000,0.8,'(min-width:900px) 20vw, 42vw') }}</div>
+</section>
+<section class="faq" id="faq" aria-labelledby="fq-t">
+  <h2 class="d" id="fq-t">よくある質問</h2>
+  <div>
+  {% for q, a in [
+  ('当日に花束を作ってもらえますか','店頭なら、15分ほどでお作りします。混んでいる日は30分ほどお待ちいただくことがあります。注文フォームからの受け付けは翌日分からです。'),
+  ('花の種類を指定できますか','季節にある花ならできます。確実に入れたい花があるときは、5日前までにご注文ください。市場で取り置いてもらいます。'),
+  ('枯れてしまったときは','お渡しから3日以内に傷んだ場合は、作り直すか返金します。写真を添えてご連絡ください。'),
+  ('領収書は出せますか','会社名で出せます。注文フォームの「ご要望」に宛名を書いてください。'),
+  ('子どもや犬を連れて入れますか','どうぞ。ユリなど犬や猫に害のある花もあるので、贈り先にペットがいるときは教えてください。外して作ります。')] %}
+  <details><summary>{{ q }}</summary><p>{{ a }}</p></details>
+  {% endfor %}
+  <p><a class="more" href="guide.html">お届け・お支払いの詳しい案内</a></p>
+  </div>
+</section>
+{% endblock %}

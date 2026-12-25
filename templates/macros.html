@@ -1,0 +1,13 @@
+{% set nav_items = [('flowers.html','花をえらぶ'),('occasions.html','用途から'),('order.html','オーダーメイド'),('shop.html','店とアクセス'),('news.html','お知らせ')] %}
+{% macro logo() %}<svg viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18v25M10 34c4.500-.5 7-3 7.500-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="d">ついたち</span>{% endmacro %}
+{% macro pic(name, alt, w1, w2, ratio, sizes, eager=False, cls='') %}<img{% if cls %} class="{{ cls }}"{% endif %} src="{{ r }}assets/img/{{ name }}-{{ w1 }}.webp" srcset="{{ r }}assets/img/{{ name }}-{{ w1 }}.webp {{ w1 }}w, {{ r }}assets/img/{{ name }}-{{ w2 }}.webp {{ w2 }}w" sizes="{{ sizes }}" width="{{ w1 }}" height="{{ (w1 / ratio) | round | int }}" alt="{{ alt }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">{% endmacro %}
+{% macro price(p) %}<span class="yen">{{ p.min | yen }}<small>円{% if p.sizes | length > 1 %}から{% endif %}</small></span>{% endmacro %}
+{% macro card(p, sizes='(min-width:1000px) 24vw, 46vw', h='h3', eager=False) %}
+<article class="card" data-id="{{ p.id }}">
+  <a href="{{ r }}products/{{ p.id }}.html">
+    <span class="card__img">{{ pic('p-' ~ p.id, '', 480, 1080, 0.8, sizes, eager) }}{{ pic('p-' ~ p.id ~ '-b', '', 480, 1080, 0.8, sizes, False, 'card__b') }}{% if p.tag %}<span class="card__tag">{{ p.tag }}</span>{% endif %}</span>
+    <{{ h }} class="card__name">{{ p.name }}</{{ h }}>
+    <span class="card__price">{{ price(p) }}</span>
+  </a>
+</article>
+{% endmacro %}

@@ -1,0 +1,95 @@
+{% import 'macros.html' as m with context %}
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{% block title %}{% endblock %}</title>
+<meta name="description" content="{% block desc %}{% endblock %}">
+{# 架空の店舗のため検索結果に出さない。実店舗で使うときはこの1行を消す #}
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="{% block theme %}#ebe9ec{% endblock %}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="花屋 ついたち">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.desc() }}">
+<meta property="og:image" content="https://nisnek.github.io/tsuitachi-flower-shop/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ r }}assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="{{ r }}assets/fonts/@@display@@" as="font" type="font/woff2" crossorigin>
+{% block preload %}{% endblock %}
+<style>
+@font-face{font-family:"Tsui Display";src:url("{{ r }}assets/fonts/@@display@@") format("woff2");font-display:swap}
+@font-face{font-family:"Tsui Body";font-weight:500;src:url("{{ r }}assets/fonts/@@body@@") format("woff2");font-display:swap}
+@font-face{font-family:"Tsui Body";font-weight:700;src:url("{{ r }}assets/fonts/@@bold@@") format("woff2");font-display:swap}
+</style>
+<link rel="stylesheet" href="{{ r }}assets/css/site.css?v={{ v('assets/css/site.css') }}">
+<script>
+document.documentElement.classList.add('js');
+for (const t of ['pagereveal', 'pageswap']) addEventListener(t, (e) => {
+  if (e.viewTransition) for (const k of ['ready', 'finished', 'updateCallbackDone']) e.viewTransition[k]?.catch(() => {});
+});
+</script>
+</head>
+<body class="{% block body %}{% endblock %}">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="head">
+  <a class="logo" href="{{ r }}index.html" aria-label="花屋 ついたち トップページ">{{ m.logo() }}</a>
+  <nav class="nav" aria-label="メイン">
+    {% for href, label in m.nav_items %}
+    <a href="{{ r }}{{ href }}"{% if path == href or (href == 'flowers.html' and path.startswith('products/')) %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <a class="head__order" href="{{ r }}order.html">注文する</a>
+  <button class="head__menu" type="button" aria-haspopup="dialog" aria-controls="menu">メニュー</button>
+</header>
+<dialog class="menu" id="menu" aria-label="メニュー">
+  <div class="menu__top"><span class="logo">{{ m.logo() }}</span><button type="button" class="menu__close" data-close>閉じる</button></div>
+  <nav aria-label="メニュー">
+    <ul class="menu__main">
+      {% for href, label in m.nav_items %}<li><a class="d" href="{{ r }}{{ href }}">{{ label }}</a></li>
+      {% endfor %}
+    </ul>
+    <ul class="menu__sub">
+      <li><a href="{{ r }}index.html">トップページ</a></li>
+      <li><a href="{{ r }}ranunculus.html">1月の花の特集</a></li>
+      <li><a href="{{ r }}guide.html">お届け・お支払い</a></li>
+      <li><a href="{{ r }}shop.html#faq">よくある質問</a></li>
+    </ul>
+  </nav>
+  <p class="menu__info">10:00–19:00　火曜定休<br><a href="tel:0300000000">03-0000-0000</a></p>
+</dialog>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="foot__in">
+    <p class="foot__logo">{{ m.logo() }}</p>
+    <address>
+      東京都世田谷区花沢町3-12-8<br>花沢駅 南口から歩いて4分<br>
+      <a href="tel:0300000000">03-0000-0000</a>（10:00–19:00 火曜定休）
+    </address>
+    <ul>
+      {% for href, label in m.nav_items %}<li><a href="{{ r }}{{ href }}">{{ label }}</a></li>
+      {% endfor %}
+    </ul>
+    <ul>
+      <li><a href="{{ r }}order.html">注文フォーム</a></li>
+      <li><a href="{{ r }}ranunculus.html">1月の花の特集</a></li>
+      <li><a href="{{ r }}guide.html">お届け・お支払い</a></li>
+      <li><a href="{{ r }}shop.html#faq">よくある質問</a></li>
+    </ul>
+  </div>
+  <p class="foot__demo">「ついたち」は、くるっくstudioが制作実績として作った架空の花屋です。店名・住所・電話番号・商品・価格は実在しません。注文フォームは操作できますが、注文も決済も行われません。写真は Unsplash の写真家によるものです。</p>
+</footer>
+{% block bar %}
+<nav class="bar" aria-label="よく使うページ">
+  <a href="{{ r }}flowers.html"{% if path == 'flowers.html' %} aria-current="page"{% endif %}>花をえらぶ</a>
+  <a href="{{ r }}occasions.html"{% if path == 'occasions.html' %} aria-current="page"{% endif %}>用途から</a>
+  <a class="bar__order" href="{{ r }}order.html">注文する</a>
+</nav>
+{% endblock %}
+<script src="{{ r }}assets/js/site.js?v={{ v('assets/js/site.js') }}" defer></script>
+{% block js %}{% endblock %}
+</body>
+</html>

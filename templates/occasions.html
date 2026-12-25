@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}用途から選ぶ｜誕生日・記念日・お祝い・お供え｜花屋 ついたち{% endblock %}
+{% block desc %}誕生日、結婚記念日、開店祝い、送別、お見舞い、お供え。用途ごとの予算の目安と、避けたほうがいい花、合う商品をまとめました。{% endblock %}
+{% set list = [
+('birthday','誕生日','3,000〜8,000円','好きな色か、よく着ている服の色を教えてください。花の名前がわからなくても作れます。','職場や外で渡すなら、持ち手の長い包みを。電車で持ち帰れる大きさは5,500円くらいまでです。',['pale-pink','anemone','red-vase']),
+('anniversary','結婚記念日','5,000〜15,000円','赤いバラにこだわらなくても大丈夫です。結婚式の写真を見せていただければ、当時の花に寄せて作ります。','年数と同じ本数で束ねる場合は、バラ1本660円が目安です。花が足りなくなるので5日前までにご連絡ください。',['tulip-red','rose-eucalyptus','lilac-vase']),
+('opening','開店・開業祝い','15,000〜30,000円','届ける日は、開店の前日か当日の朝が一般的です。立て札は無料。贈り主とお店の名前を注文フォームに書いてください。','飲食店には香りの弱い花を使います。置き場所が狭いときは、縦に長い形をおすすめします。',['lily-vase','orange-vase','dry-vase']),
+('farewell','送別・退職','3,000〜8,000円','荷物の多い日なので、軽くて細いものが喜ばれます。同じ花束を何人分かそろえるときは、1週間前までにご相談ください。','会社名での領収書も出せます。',['tulip-pink','rose-eucalyptus','dry-small']),
+('visit','お見舞い','2,000〜5,000円','生花を持ち込めない病院が増えています。先に病棟へ確認してください。','花粉や香りの強い花、鉢植えは避けます。生花が難しいときは、小さなドライフラワーがあります。',['pale-pink','dry-small','sweetpea']),
+('condolence','お供え','5,000〜15,000円','四十九日までは白だけで、そのあとは淡い色を少し入れるのが一般的です。故人の好きだった花も入れられます。','宗派や地域で違うことがあります。迷ったら店にお電話ください。',['white-vase','lily-vase'])] %}
+{% block main %}
+<div class="occ-head"><h1 class="d">用途から選ぶ</h1>
+<p>よく聞かれる「いくらくらいが普通？」「避けたほうがいい花は？」に、用途ごとに答えました。</p>
+<nav aria-label="用途">{% for k, t, b, a, c, ids in list %}<a href="#{{ k }}">{{ t }}</a>{% endfor %}</nav></div>
+{% for k, t, b, a, c, ids in list %}
+<section class="oc{% if loop.index is even %} oc--r{% endif %}{% if k == 'condolence' %} oc--quiet{% endif %}" id="{{ k }}" aria-labelledby="{{ k }}-t">
+  <div class="oc__text">
+    <h2 class="d" id="{{ k }}-t">{{ t }}</h2>
+    <p class="oc__budget"><span>予算の目安</span><b>{{ b }}</b></p>
+    <p>{{ a }}</p><p>{{ c }}</p>
+    <p class="links"><a class="btn" href="order.html?for={{ k }}">この用途で注文する</a><a class="more" href="flowers.html?for={{ k }}">{{ products | selectattr('fors','has',k) | list | length }}点の商品を見る</a></p>
+  </div>
+  <div class="oc__cards oc__cards--{{ ids | length }}">{% for i in ids %}{{ m.card(by[i], '(min-width:900px) 28vw, 60vw') }}{% endfor %}</div>
+</section>
+{% endfor %}
+{% endblock %}

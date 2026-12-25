@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>注文フォーム｜花束・アレンジメント｜花屋 ついたち</title>
+<meta name="description" content="用途・予算・色を選んで、花束やアレンジメントを注文できます。受け取り日と、店頭受け取り・近隣へのお届け・宅配便を選べます。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ebe9ec">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="花屋 ついたち">
+<meta property="og:title" content="注文フォーム｜花束・アレンジメント｜花屋 ついたち">
+<meta property="og:description" content="用途・予算・色を選んで、花束やアレンジメントを注文できます。受け取り日と、店頭受け取り・近隣へのお届け・宅配便を選べます。">
+<meta property="og:image" content="https://nisnek.github.io/tsuitachi-flower-shop/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/display-a7415e99.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Tsui Display";src:url("assets/fonts/display-a7415e99.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tsui Body";font-weight:500;src:url("assets/fonts/body-b3014672.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tsui Body";font-weight:700;src:url("assets/fonts/bold-b3014672.woff2") format("woff2");font-display:swap}
+</style>
+<link rel="stylesheet" href="assets/css/site.css?v=0e589203">
+<script>
+document.documentElement.classList.add('js');
+for (const t of ['pagereveal', 'pageswap']) addEventListener(t, (e) => {
+  if (e.viewTransition) for (const k of ['ready', 'finished', 'updateCallbackDone']) e.viewTransition[k]?.catch(() => {});
+});
+</script>
+</head>
+<body class="is-order">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="head">
+  <a class="logo" href="index.html" aria-label="花屋 ついたち トップページ"><svg viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18v25M10 34c4.500-.5 7-3 7.500-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="d">ついたち</span></a>
+  <nav class="nav" aria-label="メイン">
+    <a href="flowers.html">花をえらぶ</a>
+    <a href="occasions.html">用途から</a>
+    <a href="order.html" aria-current="page">オーダーメイド</a>
+    <a href="shop.html">店とアクセス</a>
+    <a href="news.html">お知らせ</a>
+  </nav>
+  <a class="head__order" href="order.html">注文する</a>
+  <button class="head__menu" type="button" aria-haspopup="dialog" aria-controls="menu">メニュー</button>
+</header>
+<dialog class="menu" id="menu" aria-label="メニュー">
+  <div class="menu__top"><span class="logo"><svg viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18v25M10 34c4.500-.5 7-3 7.500-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="d">ついたち</span></span><button type="button" class="menu__close" data-close>閉じる</button></div>
+  <nav aria-label="メニュー">
+    <ul class="menu__main">
+<li><a class="d" href="flowers.html">花をえらぶ</a></li>
+<li><a class="d" href="occasions.html">用途から</a></li>
+<li><a class="d" href="order.html">オーダーメイド</a></li>
+<li><a class="d" href="shop.html">店とアクセス</a></li>
+<li><a class="d" href="news.html">お知らせ</a></li>
+    </ul>
+    <ul class="menu__sub">
+      <li><a href="index.html">トップページ</a></li>
+      <li><a href="ranunculus.html">1月の花の特集</a></li>
+      <li><a href="guide.html">お届け・お支払い</a></li>
+      <li><a href="shop.html#faq">よくある質問</a></li>
+    </ul>
+  </nav>
+  <p class="menu__info">10:00–19:00　火曜定休<br><a href="tel:0300000000">03-0000-0000</a></p>
+</dialog>
+<main id="main">
+<div class="ord-head">
+  <h1 class="d">注文フォーム</h1>
+  <p class="demo"><b>これは制作実績のデモです。</b>最後まで操作できますが、注文は送信されず、料金もかかりません。入力した内容はどこにも保存しません。</p>
+</div>
+<noscript><p class="demo">注文フォームの操作には JavaScript が必要です。お電話（03-0000-0000）でも承ります。</p></noscript>
+<div class="ord">
+<form class="ord__form" novalidate data-order>
+  <ol class="steps" aria-label="注文の手順"><li data-s="1">花</li><li data-s="2">受け取り</li><li data-s="3">お客様</li><li data-s="4">確認</li></ol>
+  <div class="sum-err" role="alert" tabindex="-1" data-sum hidden></div>
+
+  <section class="step" data-step="1" aria-labelledby="s1">
+    <h2 class="d" id="s1" tabindex="-1">どんな花にしますか</h2>
+    <fieldset class="q opts opts--2"><legend>注文のしかた</legend>
+      <label class="opt"><input type="radio" name="mode" value="custom" checked><span><b>オーダーメイド</b><small>用途と予算から作ります</small></span></label><label class="opt"><input type="radio" name="mode" value="item"><span><b>商品から選ぶ</b><small>一覧の18点から</small></span></label>
+    </fieldset>
+    <div data-if="mode=item">
+      <div class="q"><label for="goods">商品</label>
+        <select id="goods" name="goods" aria-describedby="e-goods"><option value="">選んでください</option><optgroup label="花束"><option value="ranunculus">1月の花束　ラナンキュラス</option><option value="tulip-red">赤いチューリップの包み</option><option value="tulip-pink">薄紫の紙で包んだチューリップ</option><option value="rose-eucalyptus">桃色のバラとユーカリの花束</option><option value="pale-pink">淡い桃色の花束</option><option value="anemone">白いアネモネと色とりどりの花束</option></optgroup><optgroup label="花瓶つき"><option value="peach-vase">杏色のバラの花瓶挿し</option><option value="red-vase">朱色のバラと金魚草の花瓶挿し</option><option value="orange-vase">橙色のグラジオラスとバラの花瓶挿し</option><option value="yellow-vase">黄色い花と丸い陶器</option><option value="lilac-vase">藤色のバラと胡蝶蘭のアレンジメント</option><option value="white-vase">白と青のお供えの花</option><option value="lily-vase">白百合と赤紫のカーネーション</option><option value="sweetpea">スイートピーの瓶挿し</option></optgroup><optgroup label="ドライフラワー"><option value="dry-small">小さなドライフラワーの包み</option><option value="dry-white">灰緑のスターチスのドライ花束</option><option value="dry-blue">青いスターチスと白い菊のドライ花束</option><option value="dry-vase">ユーカリとドライフラワーの花瓶挿し</option></optgroup></select><p class="err" id="e-goods" hidden></p>
+        <div class="pickd" data-picked hidden></div></div>
+      <fieldset class="q opts opts--3" data-sizes hidden><legend>大きさ</legend><div data-size-list></div></fieldset>
+    </div>
+    <div data-if="mode=custom">
+      <fieldset class="q opts opts--4" id="for" aria-describedby="e-for"><legend>用途</legend><label class="opt"><input type="radio" name="for" value="birthday"><span><b>誕生日</b></span></label><label class="opt"><input type="radio" name="for" value="anniversary"><span><b>結婚記念日</b></span></label><label class="opt"><input type="radio" name="for" value="thanks"><span><b>お礼</b></span></label><label class="opt"><input type="radio" name="for" value="farewell"><span><b>送別</b></span></label><label class="opt"><input type="radio" name="for" value="opening"><span><b>開店・開業祝い</b></span></label><label class="opt"><input type="radio" name="for" value="visit"><span><b>お見舞い</b></span></label><label class="opt"><input type="radio" name="for" value="condolence"><span><b>お供え</b></span></label><label class="opt"><input type="radio" name="for" value="home"><span><b>自宅用</b></span></label><p class="err" id="e-for" hidden></p></fieldset>
+      <fieldset class="q opts opts--3" id="budget" aria-describedby="e-budget"><legend>予算（税込）</legend>
+        <label class="opt"><input type="radio" name="budget" value="3300"><span><b>3,300円</b><small>片手で持てる大きさ</small></span></label><label class="opt"><input type="radio" name="budget" value="5500"><span><b>5,500円</b><small>贈り物にいちばん多い</small></span></label><label class="opt"><input type="radio" name="budget" value="8800"><span><b>8,800円</b><small>両手で受け取る大きさ</small></span></label><label class="opt"><input type="radio" name="budget" value="11000"><span><b>11,000円</b><small>記念日・お供えに</small></span></label><label class="opt"><input type="radio" name="budget" value="16500"><span><b>16,500円</b><small>開店祝いに</small></span></label><label class="opt"><input type="radio" name="budget" value="other"><span><b>金額を決める</b><small>2,200円から</small></span></label>
+        <div class="q q--in" data-if="budget=other"><label for="budgetOther">ご予算</label><span class="unit"><input id="budgetOther" name="budgetOther" inputmode="numeric" autocomplete="off" aria-describedby="e-budgetOther">円</span><p class="err" id="e-budgetOther" hidden></p></div><p class="err" id="e-budget" hidden></p></fieldset>
+      <fieldset class="q opts opts--2"><legend>形</legend><label class="opt"><input type="radio" name="style" value="bouquet" checked><span><b>花束</b><small>紙とリボンで包みます</small></span></label><label class="opt"><input type="radio" name="style" value="vase"><span><b>花瓶つき</b><small>そのまま飾れます。5,500円から</small></span></label><p class="err" id="e-style" hidden></p></fieldset>
+      <fieldset class="q sws" id="color" aria-describedby="e-color"><legend>主な色</legend><div>
+<label class="sw"><input type="radio" name="color" value="pink"><span><i style="background:#e79aa9"></i>桃色</span></label><label class="sw"><input type="radio" name="color" value="red"><span><i style="background:#b8232f"></i>赤</span></label><label class="sw"><input type="radio" name="color" value="yellow"><span><i style="background:#eeb03c"></i>黄・橙</span></label><label class="sw"><input type="radio" name="color" value="white"><span><i style="background:#f7f7f2"></i>白・緑</span></label><label class="sw"><input type="radio" name="color" value="blue"><span><i style="background:#7f78c2"></i>青・紫</span></label><label class="sw"><input type="radio" name="color" value="any"><span><i class="any"></i>おまかせ</span></label></div><p class="err" id="e-color" hidden></p></fieldset>
+    </div>
+    <div class="q"><label for="wish">ご要望 <small>任意・300字まで</small></label><textarea id="wish" name="wish" rows="3" maxlength="300" placeholder="例：ユリは使わないでください。贈る相手は70代の母です。"></textarea></div>
+    <div class="ord__nav"><button type="button" class="btn" data-next>受け取り方法へ進む</button></div>
+  </section>
+
+  <section class="step" data-step="2" aria-labelledby="s2" hidden>
+    <h2 class="d" id="s2" tabindex="-1">いつ、どこで受け取りますか</h2>
+    <fieldset class="q opts opts--3" id="method" aria-describedby="e-method method-note"><legend>受け取り方法</legend>
+      <label class="opt"><input type="radio" name="method" value="pickup"><span><b>店頭で受け取る</b><small>無料・花沢駅から徒歩4分</small></span></label><label class="opt"><input type="radio" name="method" value="local"><span><b>近隣へお届け</b><small>世田谷区・目黒区　880円</small></span></label><label class="opt"><input type="radio" name="method" value="ship"><span><b>宅配便で送る</b><small>本州・四国　1,430円</small></span></label>
+      <p class="hint" id="method-note" data-ship-note hidden>花瓶つきの商品は割れるおそれがあるため、宅配便では送れません。</p><p class="err" id="e-method" hidden></p></fieldset>
+    <div class="q" id="date" role="group" aria-labelledby="date-l" aria-describedby="date-h e-date"><p class="lbl" id="date-l">希望日</p><p class="hint" id="date-h" data-date-hint>先に受け取り方法を選んでください。</p><div class="cal" data-cal></div><p class="err" id="e-date" hidden></p></div>
+    <div class="q"><label for="time">時間帯</label><select id="time" name="time" aria-describedby="e-time"><option value="">日付を選んでください</option></select><p class="err" id="e-time" hidden></p></div>
+    <div data-if="method=local|ship">
+      <div class="q"><label for="toName">お届け先のお名前</label><input id="toName" name="toName" autocomplete="off" aria-describedby="e-toName"><p class="err" id="e-toName" hidden></p></div>
+      <div class="q q--zip"><label for="zip">郵便番号 <small>ハイフンなしでも可</small></label><input id="zip" name="zip" inputmode="numeric" autocomplete="shipping postal-code" aria-describedby="e-zip"><p class="err" id="e-zip" hidden></p></div>
+      <div class="q"><label for="addr">住所</label><input id="addr" name="addr" autocomplete="shipping street-address" aria-describedby="e-addr"><p class="err" id="e-addr" hidden></p></div>
+    </div>
+    <fieldset class="q opts opts--3"><legend>添えるもの</legend><label class="opt"><input type="radio" name="card" value="none" checked><span><b>なし</b></span></label><label class="opt"><input type="radio" name="card" value="card"><span><b>メッセージカード</b><small>無料・60字まで</small></span></label><label class="opt"><input type="radio" name="card" value="plate"><span><b>立て札</b><small>無料・お祝いとお供えに</small></span></label>
+      <div class="q q--in" data-if="card=card|plate"><label for="cardText" data-card-label>カードの文面</label><textarea id="cardText" name="cardText" rows="3" maxlength="60" aria-describedby="e-cardText cardCount"></textarea><p class="hint" id="cardCount" data-card-count>0 / 60字</p><p class="err" id="e-cardText" hidden></p></div></fieldset>
+    <div class="ord__nav"><button type="button" class="back" data-back>戻る</button><button type="button" class="btn" data-next>お客様の情報へ進む</button></div>
+  </section>
+
+  <section class="step" data-step="3" aria-labelledby="s3" hidden>
+    <h2 class="d" id="s3" tabindex="-1">ご注文される方</h2>
+    <p class="hint">デモのため、実際のお名前や連絡先を入れる必要はありません。<button type="button" class="link" data-sample>見本の内容を入れる</button></p>
+    <div class="q"><label for="name">お名前</label><input id="name" name="name" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div>
+    <div class="q"><label for="tel">電話番号</label><input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="e-tel"><p class="err" id="e-tel" hidden></p></div>
+    <div class="q"><label for="email">メールアドレス</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><p class="err" id="e-email" hidden></p></div>
+    <fieldset class="q opts opts--2"><legend>お支払い</legend><label class="opt"><input type="radio" name="pay" value="store" checked><span><b>店頭で支払う</b><small>現金・カード・電子マネー</small></span></label><label class="opt"><input type="radio" name="pay" value="link"><span><b>カードで先に支払う</b><small>確認後に支払い用のページをお送りします</small></span></label><p class="err" id="e-pay" hidden></p></fieldset>
+    <div class="ord__nav"><button type="button" class="back" data-back>戻る</button><button type="button" class="btn" data-next>内容を確認する</button></div>
+  </section>
+
+  <section class="step" data-step="4" aria-labelledby="s4" hidden>
+    <h2 class="d" id="s4" tabindex="-1">この内容でよろしいですか</h2>
+    <div data-review></div>
+    <p class="demo">ボタンを押しても、注文は送信されません。</p>
+    <div class="ord__nav"><button type="button" class="back" data-back>戻る</button><button type="submit" class="btn">注文を確定する（デモ）</button></div>
+  </section>
+
+  <section class="step done" data-step="5" aria-labelledby="s5" hidden>
+    <h2 class="d" id="s5" tabindex="-1">デモはここまでです</h2>
+    <p>注文は送信されていません。実際のサイトでは、ここで受付番号を表示し、店とお客様の両方に確認メールが届きます。</p>
+    <div data-done></div>
+    <p class="links"><a class="btn" href="flowers.html">花の一覧に戻る</a><button type="button" class="link" data-restart>最初から試す</button></p>
+  </section>
+</form>
+<aside class="slip" aria-label="注文内容" data-slip-box>
+  <details open><summary><span>注文票</span><b class="slip__sum"><span data-total>—</span></b></summary>
+  <div class="slip__img" data-slip-img hidden></div>
+  <dl data-slip></dl></details>
+</aside>
+</div>
+<script type="application/json" id="products">[{"cat": "bouquet", "colors": ["pink"], "fors": ["birthday", "anniversary", "thanks", "home"], "id": "ranunculus", "name": "1\u6708\u306e\u82b1\u675f\u3000\u30e9\u30ca\u30f3\u30ad\u30e5\u30e9\u30b9", "ship": true, "sizes": [{"label": "10\u672c", "note": "\u7247\u624b\u3067\u6301\u3066\u308b\u5927\u304d\u3055", "price": 4400}, {"label": "15\u672c", "note": "\u4e21\u624b\u3067\u53d7\u3051\u53d6\u308b\u5927\u304d\u3055", "price": 6600}, {"label": "20\u672c", "note": "\u82b1\u74f6\u3072\u3068\u3064\u304c\u57cb\u307e\u308b\u91cf", "price": 8800}]}, {"cat": "bouquet", "colors": ["red"], "fors": ["anniversary", "birthday", "home"], "id": "tulip-red", "name": "\u8d64\u3044\u30c1\u30e5\u30fc\u30ea\u30c3\u30d7\u306e\u5305\u307f", "ship": true, "sizes": [{"label": "10\u672c", "note": "\u30c6\u30fc\u30d6\u30eb\u306b\u5408\u3046\u5927\u304d\u3055", "price": 3300}, {"label": "20\u672c", "note": "\u7384\u95a2\u306b\u7f6e\u3051\u308b\u5927\u304d\u3055", "price": 6050}]}, {"cat": "bouquet", "colors": ["purple", "pink"], "fors": ["birthday", "thanks", "farewell"], "id": "tulip-pink", "name": "\u8584\u7d2b\u306e\u7d19\u3067\u5305\u3093\u3060\u30c1\u30e5\u30fc\u30ea\u30c3\u30d7", "ship": true, "sizes": [{"label": "7\u672c", "note": "\u9001\u5225\u4f1a\u306a\u3069\u3067\u914d\u308b\u65b9\u306b\u3082", "price": 2750}, {"label": "12\u672c", "note": "1\u4eba\u306b\u8d08\u308b\u306a\u3089\u3053\u3061\u3089", "price": 4400}]}, {"cat": "bouquet", "colors": ["pink", "green"], "fors": ["anniversary", "birthday", "farewell"], "id": "rose-eucalyptus", "name": "\u6843\u8272\u306e\u30d0\u30e9\u3068\u30e6\u30fc\u30ab\u30ea\u306e\u82b1\u675f", "ship": true, "sizes": [{"label": "M", "note": "\u30d0\u30e97\u672c\u307b\u3069", "price": 8800}, {"label": "L", "note": "\u30d0\u30e912\u672c\u307b\u3069", "price": 13200}]}, {"cat": "bouquet", "colors": ["pink", "white"], "fors": ["birthday", "thanks", "farewell", "visit"], "id": "pale-pink", "name": "\u6de1\u3044\u6843\u8272\u306e\u82b1\u675f", "ship": true, "sizes": [{"label": "S", "note": "\u7247\u624b\u3067\u6301\u3066\u308b\u5927\u304d\u3055", "price": 3850}, {"label": "M", "note": "\u8ff7\u3063\u305f\u3089\u3053\u306e\u5927\u304d\u3055", "price": 5500}, {"label": "L", "note": "\u4e21\u624b\u3067\u53d7\u3051\u53d6\u308b\u5927\u304d\u3055", "price": 8250}]}, {"cat": "bouquet", "colors": ["mix", "yellow"], "fors": ["birthday", "thanks", "opening"], "id": "anemone", "name": "\u767d\u3044\u30a2\u30cd\u30e2\u30cd\u3068\u8272\u3068\u308a\u3069\u308a\u306e\u82b1\u675f", "ship": true, "sizes": [{"label": "M", "note": "\u5199\u771f\u306e\u5927\u304d\u3055", "price": 6050}, {"label": "L", "note": "\u3072\u3068\u307e\u308f\u308a\u5927\u304d\u304f", "price": 8800}]}, {"cat": "vase", "colors": ["yellow", "pink"], "fors": ["birthday", "anniversary", "thanks"], "id": "peach-vase", "name": "\u674f\u8272\u306e\u30d0\u30e9\u306e\u82b1\u74f6\u633f\u3057", "ship": false, "sizes": [{"label": "M", "note": "\u82b1\u74f6\u3064\u304d", "price": 12100}]}, {"cat": "vase", "colors": ["red"], "fors": ["birthday", "anniversary", "opening"], "id": "red-vase", "name": "\u6731\u8272\u306e\u30d0\u30e9\u3068\u91d1\u9b5a\u8349\u306e\u82b1\u74f6\u633f\u3057", "ship": false, "sizes": [{"label": "M", "note": "\u82b1\u74f6\u3064\u304d", "price": 9900}, {"label": "L", "note": "\u82b1\u74f6\u3064\u304d", "price": 14300}]}, {"cat": "vase", "colors": ["yellow", "green"], "fors": ["opening", "thanks", "birthday"], "id": "orange-vase", "name": "\u6a59\u8272\u306e\u30b0\u30e9\u30b8\u30aa\u30e9\u30b9\u3068\u30d0\u30e9\u306e\u82b1\u74f6\u633f\u3057", "ship": false, "sizes": [{"label": "M", "note": "\u82b1\u74f6\u3064\u304d", "price": 8250}]}, {"cat": "vase", "colors": ["yellow"], "fors": ["birthday", "thanks", "home", "visit"], "id": "yellow-vase", "name": "\u9ec4\u8272\u3044\u82b1\u3068\u4e38\u3044\u9676\u5668", "ship": false, "sizes": [{"label": "M", "note": "\u9676\u5668\u306e\u82b1\u74f6\u3064\u304d", "price": 8800}]}, {"cat": "vase", "colors": ["purple", "white"], "fors": ["anniversary", "opening", "thanks"], "id": "lilac-vase", "name": "\u85e4\u8272\u306e\u30d0\u30e9\u3068\u80e1\u8776\u862d\u306e\u30a2\u30ec\u30f3\u30b8\u30e1\u30f3\u30c8", "ship": false, "sizes": [{"label": "M", "note": "\u82b1\u74f6\u3064\u304d", "price": 13200}]}, {"cat": "vase", "colors": ["white", "blue"], "fors": ["condolence"], "id": "white-vase", "name": "\u767d\u3068\u9752\u306e\u304a\u4f9b\u3048\u306e\u82b1", "ship": false, "sizes": [{"label": "M", "note": "\u82b1\u5668\u3064\u304d", "price": 11000}, {"label": "L", "note": "\u82b1\u5668\u3064\u304d", "price": 16500}]}, {"cat": "vase", "colors": ["white", "red"], "fors": ["opening", "condolence", "anniversary"], "id": "lily-vase", "name": "\u767d\u767e\u5408\u3068\u8d64\u7d2b\u306e\u30ab\u30fc\u30cd\u30fc\u30b7\u30e7\u30f3", "ship": false, "sizes": [{"label": "M", "note": "\u82b1\u5668\u3064\u304d", "price": 16500}, {"label": "L", "note": "\u82b1\u5668\u3064\u304d", "price": 22000}]}, {"cat": "vase", "colors": ["pink", "purple"], "fors": ["thanks", "home", "visit"], "id": "sweetpea", "name": "\u30b9\u30a4\u30fc\u30c8\u30d4\u30fc\u306e\u74f6\u633f\u3057", "ship": false, "sizes": [{"label": "S", "note": "\u30ac\u30e9\u30b9\u74f6\u3064\u304d", "price": 2200}]}, {"cat": "dry", "colors": ["pink"], "fors": ["thanks", "visit", "farewell"], "id": "dry-small", "name": "\u5c0f\u3055\u306a\u30c9\u30e9\u30a4\u30d5\u30e9\u30ef\u30fc\u306e\u5305\u307f", "ship": true, "sizes": [{"label": "S", "note": "1\u675f", "price": 2750}]}, {"cat": "dry", "colors": ["green", "white"], "fors": ["birthday", "thanks", "home"], "id": "dry-white", "name": "\u7070\u7dd1\u306e\u30b9\u30bf\u30fc\u30c1\u30b9\u306e\u30c9\u30e9\u30a4\u82b1\u675f", "ship": true, "sizes": [{"label": "M", "note": "\u58c1\u639b\u3051\u7528\u306e\u3072\u3082\u3064\u304d", "price": 3850}, {"label": "L", "note": "\u58c1\u639b\u3051\u7528\u306e\u3072\u3082\u3064\u304d", "price": 5500}]}, {"cat": "dry", "colors": ["blue", "white"], "fors": ["birthday", "home", "farewell"], "id": "dry-blue", "name": "\u9752\u3044\u30b9\u30bf\u30fc\u30c1\u30b9\u3068\u767d\u3044\u83ca\u306e\u30c9\u30e9\u30a4\u82b1\u675f", "ship": true, "sizes": [{"label": "M", "note": "\u5199\u771f\u306e\u5927\u304d\u3055", "price": 4400}]}, {"cat": "dry", "colors": ["green", "yellow"], "fors": ["home", "opening", "thanks"], "id": "dry-vase", "name": "\u30e6\u30fc\u30ab\u30ea\u3068\u30c9\u30e9\u30a4\u30d5\u30e9\u30ef\u30fc\u306e\u82b1\u74f6\u633f\u3057", "ship": false, "sizes": [{"label": "M", "note": "\u82b1\u74f6\u3064\u304d", "price": 6600}]}]</script>
+</main>
+<footer class="foot">
+  <div class="foot__in">
+    <p class="foot__logo"><svg viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18v25M10 34c4.500-.5 7-3 7.500-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="d">ついたち</span></p>
+    <address>
+      東京都世田谷区花沢町3-12-8<br>花沢駅 南口から歩いて4分<br>
+      <a href="tel:0300000000">03-0000-0000</a>（10:00–19:00 火曜定休）
+    </address>
+    <ul>
+<li><a href="flowers.html">花をえらぶ</a></li>
+<li><a href="occasions.html">用途から</a></li>
+<li><a href="order.html">オーダーメイド</a></li>
+<li><a href="shop.html">店とアクセス</a></li>
+<li><a href="news.html">お知らせ</a></li>
+    </ul>
+    <ul>
+      <li><a href="order.html">注文フォーム</a></li>
+      <li><a href="ranunculus.html">1月の花の特集</a></li>
+      <li><a href="guide.html">お届け・お支払い</a></li>
+      <li><a href="shop.html#faq">よくある質問</a></li>
+    </ul>
+  </div>
+  <p class="foot__demo">「ついたち」は、くるっくstudioが制作実績として作った架空の花屋です。店名・住所・電話番号・商品・価格は実在しません。注文フォームは操作できますが、注文も決済も行われません。写真は Unsplash の写真家によるものです。</p>
+</footer>
+<script src="assets/js/site.js?v=4291a59a" defer></script>
+<script src="assets/js/order.js?v=240eef01" defer></script></body>
+</html>

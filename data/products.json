@@ -1,0 +1,562 @@
+[
+ {
+  "id": "ranunculus",
+  "name": "1月の花束　ラナンキュラス",
+  "cat": "bouquet",
+  "colors": [
+   "pink"
+  ],
+  "for_": [
+   "birthday",
+   "anniversary",
+   "thanks",
+   "home"
+  ],
+  "ship": true,
+  "tag": "1月の花",
+  "lead": "ラナンキュラスだけを束ねます。桃色から杏色まで、その日に開きのいい株を選びます。",
+  "flowers": "ラナンキュラス（桃・杏・紅）",
+  "size": "高さ 約40cm（10本の場合）",
+  "days": "7〜10日",
+  "care": "茎がやわらかいので、水は花瓶の底から5cmほどで十分です。毎日替えて、茎の先を少しずつ切ってください。",
+  "sizes": [
+   {
+    "label": "10本",
+    "price": 4400,
+    "note": "片手で持てる大きさ"
+   },
+   {
+    "label": "15本",
+    "price": 6600,
+    "note": "両手で受け取る大きさ"
+   },
+   {
+    "label": "20本",
+    "price": 8800,
+    "note": "花瓶ひとつが埋まる量"
+   }
+  ]
+ },
+ {
+  "id": "tulip-red",
+  "name": "赤いチューリップの包み",
+  "cat": "bouquet",
+  "colors": [
+   "red"
+  ],
+  "for_": [
+   "anniversary",
+   "birthday",
+   "home"
+  ],
+  "ship": true,
+  "tag": "",
+  "lead": "赤いチューリップを茶色の紙で巻いて、同じ赤のリボンで結びます。葉は落とさずに残しています。",
+  "flowers": "チューリップ（赤）",
+  "size": "高さ 約45cm",
+  "days": "5〜7日",
+  "care": "飾ってからも茎が伸びます。背の高い花瓶に浅めの水で挿すと、曲がりにくくなります。",
+  "sizes": [
+   {
+    "label": "10本",
+    "price": 3300,
+    "note": "テーブルに合う大きさ"
+   },
+   {
+    "label": "20本",
+    "price": 6050,
+    "note": "玄関に置ける大きさ"
+   }
+  ]
+ },
+ {
+  "id": "tulip-pink",
+  "name": "薄紫の紙で包んだチューリップ",
+  "cat": "bouquet",
+  "colors": [
+   "purple",
+   "pink"
+  ],
+  "for_": [
+   "birthday",
+   "thanks",
+   "farewell"
+  ],
+  "ship": true,
+  "tag": "",
+  "lead": "紙をいちばん長く取った、細身の包みです。電車で持ち帰る方によく選ばれています。",
+  "flowers": "チューリップ（桃紫）",
+  "size": "高さ 約50cm",
+  "days": "5〜7日",
+  "care": "つぼみのうちにお渡しします。暖房の風が当たらない場所に置いてください。",
+  "sizes": [
+   {
+    "label": "7本",
+    "price": 2750,
+    "note": "送別会などで配る方にも"
+   },
+   {
+    "label": "12本",
+    "price": 4400,
+    "note": "1人に贈るならこちら"
+   }
+  ]
+ },
+ {
+  "id": "rose-eucalyptus",
+  "name": "桃色のバラとユーカリの花束",
+  "cat": "bouquet",
+  "colors": [
+   "pink",
+   "green"
+  ],
+  "for_": [
+   "anniversary",
+   "birthday",
+   "farewell"
+  ],
+  "ship": true,
+  "tag": "",
+  "lead": "くすんだ桃色のバラに、カーネーションとユーカリを合わせました。生成りの布と、えんじ色のリボンで包みます。",
+  "flowers": "バラ、カーネーション、ユーカリ、リモニウム",
+  "size": "高さ 約50cm",
+  "days": "7〜10日",
+  "care": "ユーカリは花が終わったあとも、そのまま乾かして飾れます。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 8800,
+    "note": "バラ7本ほど"
+   },
+   {
+    "label": "L",
+    "price": 13200,
+    "note": "バラ12本ほど"
+   }
+  ]
+ },
+ {
+  "id": "pale-pink",
+  "name": "淡い桃色の花束",
+  "cat": "bouquet",
+  "colors": [
+   "pink",
+   "white"
+  ],
+  "for_": [
+   "birthday",
+   "thanks",
+   "farewell",
+   "visit"
+  ],
+  "ship": true,
+  "tag": "",
+  "lead": "桃色のバラとカーネーションに、白い小花を足した花束です。香りの強い花は入れていません。",
+  "flowers": "バラ、カーネーション、トルコキキョウ、白い小花",
+  "size": "高さ 約40cm",
+  "days": "7日前後",
+  "care": "届いたら紙を外して、茎の先を2cmほど斜めに切ってから花瓶へ。",
+  "sizes": [
+   {
+    "label": "S",
+    "price": 3850,
+    "note": "片手で持てる大きさ"
+   },
+   {
+    "label": "M",
+    "price": 5500,
+    "note": "迷ったらこの大きさ"
+   },
+   {
+    "label": "L",
+    "price": 8250,
+    "note": "両手で受け取る大きさ"
+   }
+  ]
+ },
+ {
+  "id": "anemone",
+  "name": "白いアネモネと色とりどりの花束",
+  "cat": "bouquet",
+  "colors": [
+   "mix",
+   "yellow"
+  ],
+  "for_": [
+   "birthday",
+   "thanks",
+   "opening"
+  ],
+  "ship": true,
+  "tag": "",
+  "lead": "白いアネモネを1輪、まわりに黄色や赤紫の花を集めました。上から見たときにいちばんきれいに見えるように組みます。",
+  "flowers": "アネモネ、クラスペディア、カーネーション、スプレーバラ、ブルースター",
+  "size": "幅 約30cm",
+  "days": "5〜7日",
+  "care": "アネモネは夜に閉じて、朝また開きます。閉じていても枯れたわけではありません。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 6050,
+    "note": "写真の大きさ"
+   },
+   {
+    "label": "L",
+    "price": 8800,
+    "note": "ひとまわり大きく"
+   }
+  ]
+ },
+ {
+  "id": "peach-vase",
+  "name": "杏色のバラの花瓶挿し",
+  "cat": "vase",
+  "colors": [
+   "yellow",
+   "pink"
+  ],
+  "for_": [
+   "birthday",
+   "anniversary",
+   "thanks"
+  ],
+  "ship": false,
+  "tag": "",
+  "lead": "杏色のバラを、濃い緑の葉と一緒に丸く生けました。ガラスの花瓶もそのままお渡しします。",
+  "flowers": "バラ、アルストロメリア、スキミア、季節の葉",
+  "size": "幅 約35cm × 高さ 約40cm",
+  "days": "7〜10日",
+  "care": "3日に一度、花瓶の水を全部替えてください。花瓶は洗って長く使えます。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 12100,
+    "note": "花瓶つき"
+   }
+  ]
+ },
+ {
+  "id": "red-vase",
+  "name": "朱色のバラと金魚草の花瓶挿し",
+  "cat": "vase",
+  "colors": [
+   "red"
+  ],
+  "for_": [
+   "birthday",
+   "anniversary",
+   "opening"
+  ],
+  "ship": false,
+  "tag": "",
+  "lead": "朱色のバラとチューリップに、背の高い金魚草を合わせています。離れた場所からでも色が目に入ります。",
+  "flowers": "バラ、チューリップ、金魚草、エリンジウム、トルコキキョウ",
+  "size": "幅 約30cm × 高さ 約45cm",
+  "days": "7日前後",
+  "care": "金魚草は下から順に咲きます。終わった花を摘むと、上のつぼみまで開きます。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 9900,
+    "note": "花瓶つき"
+   },
+   {
+    "label": "L",
+    "price": 14300,
+    "note": "花瓶つき"
+   }
+  ]
+ },
+ {
+  "id": "orange-vase",
+  "name": "橙色のグラジオラスとバラの花瓶挿し",
+  "cat": "vase",
+  "colors": [
+   "yellow",
+   "green"
+  ],
+  "for_": [
+   "opening",
+   "thanks",
+   "birthday"
+  ],
+  "ship": false,
+  "tag": "",
+  "lead": "縦に伸びるグラジオラスを使った、幅を取らない形です。レジ横や受付に置く方が多い一台です。",
+  "flowers": "グラジオラス、バラ、ラナンキュラス、ユーカリ",
+  "size": "幅 約25cm × 高さ 約50cm",
+  "days": "7日前後",
+  "care": "葉が水に浸かると水が濁ります。下のほうの葉は取ってあります。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 8250,
+    "note": "花瓶つき"
+   }
+  ]
+ },
+ {
+  "id": "yellow-vase",
+  "name": "黄色い花と丸い陶器",
+  "cat": "vase",
+  "colors": [
+   "yellow"
+  ],
+  "for_": [
+   "birthday",
+   "thanks",
+   "home",
+   "visit"
+  ],
+  "ship": false,
+  "tag": "",
+  "lead": "ミモザと八重の水仙を、丸い陶器の花瓶に生けました。水仙が入るのは2月の終わりまでです。",
+  "flowers": "水仙、ミモザ、クラスペディア、チューリップ、カーネーション",
+  "size": "幅 約30cm × 高さ 約35cm",
+  "days": "5〜7日",
+  "care": "ミモザは乾くと丸い花が縮みます。乾いたらそのままドライフラワーになります。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 8800,
+    "note": "陶器の花瓶つき"
+   }
+  ]
+ },
+ {
+  "id": "lilac-vase",
+  "name": "藤色のバラと胡蝶蘭のアレンジメント",
+  "cat": "vase",
+  "colors": [
+   "purple",
+   "white"
+  ],
+  "for_": [
+   "anniversary",
+   "opening",
+   "thanks"
+  ],
+  "ship": false,
+  "tag": "",
+  "lead": "藤色のバラとピンポンマムに、小ぶりな胡蝶蘭を高く入れました。顔のかたちの花瓶は、店で使っているものと同じです。",
+  "flowers": "バラ、ピンポンマム、胡蝶蘭、カスミソウ、シダ",
+  "size": "幅 約35cm × 高さ 約50cm",
+  "days": "10日前後",
+  "care": "吸水スポンジに挿しています。1日おきにコップ半分の水を足してください。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 13200,
+    "note": "花瓶つき"
+   }
+  ]
+ },
+ {
+  "id": "white-vase",
+  "name": "白と青のお供えの花",
+  "cat": "vase",
+  "colors": [
+   "white",
+   "blue"
+  ],
+  "for_": [
+   "condolence"
+  ],
+  "ship": false,
+  "tag": "",
+  "lead": "白い花に、青い紫陽花をひとつだけ入れています。四十九日を過ぎた方や、ご命日のお花に。白だけでもお作りします。",
+  "flowers": "デルフィニウム、紫陽花、白い小花、季節の葉",
+  "size": "幅 約45cm × 高さ 約50cm",
+  "days": "7日前後",
+  "care": "置き場所に合わせて幅を変えられます。注文フォームの「ご要望」に書いてください。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 11000,
+    "note": "花器つき"
+   },
+   {
+    "label": "L",
+    "price": 16500,
+    "note": "花器つき"
+   }
+  ]
+ },
+ {
+  "id": "lily-vase",
+  "name": "白百合と赤紫のカーネーション",
+  "cat": "vase",
+  "colors": [
+   "white",
+   "red"
+  ],
+  "for_": [
+   "opening",
+   "condolence",
+   "anniversary"
+  ],
+  "ship": false,
+  "tag": "",
+  "lead": "開店や開業のお祝いに選ばれている大きさです。百合はつぼみを混ぜて、1週間かけて順に開くようにしています。",
+  "flowers": "ユリ、カーネーション、テマリソウ、季節の葉",
+  "size": "幅 約45cm × 高さ 約65cm",
+  "days": "10日前後",
+  "care": "立て札をお付けできます（無料）。文字は注文フォームに書いてください。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 16500,
+    "note": "花器つき"
+   },
+   {
+    "label": "L",
+    "price": 22000,
+    "note": "花器つき"
+   }
+  ]
+ },
+ {
+  "id": "sweetpea",
+  "name": "スイートピーの瓶挿し",
+  "cat": "vase",
+  "colors": [
+   "pink",
+   "purple"
+  ],
+  "for_": [
+   "thanks",
+   "home",
+   "visit"
+  ],
+  "ship": false,
+  "tag": "3月まで",
+  "lead": "小さなガラス瓶に、スイートピーを15本ほど。甘い香りがあります。",
+  "flowers": "スイートピー（桃・紫）",
+  "size": "幅 約15cm × 高さ 約20cm",
+  "days": "4〜5日",
+  "care": "日もちの短い花です。渡す日の当日か前日の受け取りをおすすめします。",
+  "sizes": [
+   {
+    "label": "S",
+    "price": 2200,
+    "note": "ガラス瓶つき"
+   }
+  ]
+ },
+ {
+  "id": "dry-small",
+  "name": "小さなドライフラワーの包み",
+  "cat": "dry",
+  "colors": [
+   "pink"
+  ],
+  "for_": [
+   "thanks",
+   "visit",
+   "farewell"
+  ],
+  "ship": true,
+  "tag": "",
+  "lead": "店で乾かしたバラと小花を、手のひらより少し大きいくらいに束ねました。まとめて注文される方も多い包みです。",
+  "flowers": "バラ、カスミソウ、ラグラス",
+  "size": "高さ 約25cm",
+  "days": "半年〜1年",
+  "care": "直射日光と湿気を避けると、色が長く残ります。",
+  "sizes": [
+   {
+    "label": "S",
+    "price": 2750,
+    "note": "1束"
+   }
+  ]
+ },
+ {
+  "id": "dry-white",
+  "name": "灰緑のスターチスのドライ花束",
+  "cat": "dry",
+  "colors": [
+   "green",
+   "white"
+  ],
+  "for_": [
+   "birthday",
+   "thanks",
+   "home"
+  ],
+  "ship": true,
+  "tag": "",
+  "lead": "灰緑色のスターチスに、くすんだ桃色のバラを合わせました。壁に掛けられるように、裏側を平らに仕上げています。",
+  "flowers": "スターチス、バラ、ユーカリ",
+  "size": "高さ 約40cm",
+  "days": "半年〜1年",
+  "care": "ほこりはドライヤーの冷風で落としてください。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 3850,
+    "note": "壁掛け用のひもつき"
+   },
+   {
+    "label": "L",
+    "price": 5500,
+    "note": "壁掛け用のひもつき"
+   }
+  ]
+ },
+ {
+  "id": "dry-blue",
+  "name": "青いスターチスと白い菊のドライ花束",
+  "cat": "dry",
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "for_": [
+   "birthday",
+   "home",
+   "farewell"
+  ],
+  "ship": true,
+  "tag": "",
+  "lead": "青い花を探している方に。茶色の紙で包み、麻ひもで結んでいます。",
+  "flowers": "スターチス（青・白）、菊",
+  "size": "高さ 約40cm",
+  "days": "半年〜1年",
+  "care": "青は日に当たると抜けやすい色です。窓から離して飾ってください。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 4400,
+    "note": "写真の大きさ"
+   }
+  ]
+ },
+ {
+  "id": "dry-vase",
+  "name": "ユーカリとドライフラワーの花瓶挿し",
+  "cat": "dry",
+  "colors": [
+   "green",
+   "yellow"
+  ],
+  "for_": [
+   "home",
+   "opening",
+   "thanks"
+  ],
+  "ship": false,
+  "tag": "",
+  "lead": "水を替えなくていいので、事務所や待合室に置く方が多い一台です。細口の花瓶がつきます。",
+  "flowers": "ユーカリ、クラスペディア、アリウム、カーネーション",
+  "size": "幅 約40cm × 高さ 約50cm",
+  "days": "半年〜1年",
+  "care": "花瓶に水は入れないでください。",
+  "sizes": [
+   {
+    "label": "M",
+    "price": 6600,
+    "note": "花瓶つき"
+   }
+  ]
+ }
+]
